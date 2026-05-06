@@ -1,0 +1,3147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Daily Post Content Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fdf8f3;
+    --surface: #ffffff;
+    --surface-2: #f5efe6;
+    --cream: #fdf8f3;
+    --cream-deep: #f5efe6;
+    --ink: #3d2e26;
+    --ink-soft: #5c4d44;
+    --ink-mute: #9a8b80;
+    --line: #ece2d3;
+    --line-strong: #d8cab8;
+    --blue: #a3b7d3;
+    --blue-soft: #e3ebf4;
+    --blue-deep: #7a93b8;
+    --pink: #f5d1d8;
+    --pink-soft: #fbe9ec;
+    --pink-deep: #d49aa4;
+    --tofu: #7a93b8;
+    --tofu-soft: #e3ebf4;
+    --mofu: #b89968;
+    --mofu-soft: #f3eadb;
+    --bofu: #d49aa4;
+    --bofu-soft: #fbe9ec;
+    --green: #6b8e5a;
+    --green-soft: #e8efe1;
+    --amber: #b8862e;
+    --amber-soft: #f5ecd6;
+    --r: 8px;
+    --shadow: 0 1px 2px rgba(61,46,38,.04), 0 4px 14px rgba(61,46,38,.05);
+    --serif: "Instrument Serif", "Playfair Display", "Iowan Old Style", "Palatino", Georgia, serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4 { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -0.005em; color: var(--ink); }
+  h1 { font-size: 32px; line-height: 1.1; }
+  h2 { font-size: 24px; line-height: 1.2; }
+  h3 { font-size: 19px; line-height: 1.25; }
+  h4 { font-family: var(--sans); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-mute); }
+  em { font-family: var(--serif); font-style: italic; }
+  p { margin: 0 0 8px 0; }
+  button {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: all .18s ease;
+  }
+  button:hover { background: var(--cream-deep); border-color: var(--ink-soft); }
+  button.primary { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  button.primary:hover { background: #2a1f19; border-color: #2a1f19; }
+  button.purple { background: var(--blue-deep); color: #fff; border-color: var(--blue-deep); }
+  button.purple:hover { background: #5e7799; border-color: #5e7799; }
+  button.ghost { border-color: transparent; background: transparent; }
+  button.ghost:hover { background: var(--cream-deep); }
+  button.tiny { font-size: 11px; padding: 4px 10px; }
+  input, textarea, select {
+    font-family: var(--sans);
+    font-size: 13px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 9px 12px;
+    border-radius: 6px;
+    width: 100%;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--blue-deep);
+    box-shadow: 0 0 0 3px var(--blue-soft);
+  }
+  label { display: block; }
+  .layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 100vh;
+  }
+  nav.sidebar {
+    background: var(--cream-deep);
+    border-right: 1px solid var(--line);
+    padding: 28px 18px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  nav.sidebar .brand {
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  nav.sidebar .brand h1 {
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+  nav.sidebar .brand h1 em { font-style: italic; }
+  nav.sidebar .brand .sub {
+    font-family: var(--sans);
+    font-size: 10px;
+    color: var(--ink-mute);
+    margin-top: 8px;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  nav.sidebar a.tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink-soft);
+    padding: 9px 12px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    margin-bottom: 3px;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  nav.sidebar a.tab:hover { background: rgba(163,183,211,.18); color: var(--ink); }
+  nav.sidebar a.tab.active { background: var(--ink); color: var(--cream); font-weight: 500; }
+  nav.sidebar a.tab .ico { font-size: 13px; }
+  nav.sidebar .section-label {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    letter-spacing: 0.14em;
+    padding: 0 12px;
+    margin: 22px 0 8px;
+  }
+  main {
+    padding: 36px 44px 80px;
+    max-width: 1180px;
+  }
+  main .page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 28px;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  main .page-head h1 { font-size: 38px; }
+  main .page-head .lede {
+    font-family: var(--sans);
+    color: var(--ink-soft);
+    font-size: 13px;
+    margin-top: 10px;
+    max-width: 640px;
+    line-height: 1.6;
+  }
+  main .page-head .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 22px 26px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h3 + .desc {
+    font-family: var(--sans);
+    color: var(--ink-mute);
+    font-size: 12px;
+    margin: 6px 0 16px;
+    line-height: 1.55;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+    main { padding: 20px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+  .field { margin-bottom: 12px; }
+  .field-row { display: flex; gap: 10px; align-items: center; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--cream-deep);
+    color: var(--ink-soft);
+  }
+  .pill.tofu { background: var(--tofu-soft); color: var(--tofu); }
+  .pill.mofu { background: var(--mofu-soft); color: var(--mofu); }
+  .pill.bofu { background: var(--bofu-soft); color: var(--bofu); }
+  .pill.green { background: var(--green-soft); color: var(--green); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .day-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
+  .day-card .day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .day-card .day-name {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .day-card .day-date {
+    font-family: var(--serif);
+    color: var(--ink-mute);
+    font-size: 14px;
+    font-style: italic;
+    margin-left: 8px;
+  }
+  .day-card .meta-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .day-card .hook-box {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.4;
+    min-height: 42px;
+    color: var(--ink);
+    white-space: pre-wrap;
+    letter-spacing: -0.005em;
+    cursor: text;
+  }
+  .day-card .hook-box.empty { color: var(--ink-mute); font-style: italic; font-family: var(--sans); font-size: 12px; }
+  .day-card .idea-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 11px 14px;
+    margin-bottom: 8px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    min-height: 36px;
+    cursor: text;
+  }
+  .day-card .idea-box.empty { color: var(--ink-mute); font-style: italic; font-size: 12px; }
+  .day-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .hook-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .hook-row {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--surface);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .hook-row .hook-text {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .hook-row .hook-meta {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .filter-bar input { width: auto; flex: 1; min-width: 200px; }
+  .filter-bar select { width: auto; }
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 0;
+  }
+  .toggle button {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+  .toggle button.active {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; background: var(--surface); }
+  details summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+  details[open] summary { margin-bottom: 8px; }
+  .pillar-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 16px;
+    margin-bottom: 10px;
+  }
+  .pillar-card .pillar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .small-text { font-size: 12px; color: var(--ink-mute); }
+  .helper-text { font-size: 12px; color: var(--ink-mute); margin-top: 4px; }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    z-index: 1000;
+    box-shadow: 0 8px 24px rgba(61,46,38,.22);
+    animation: slideUp .25s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 540px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .modal h3 { margin-bottom: 12px; }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--ink-mute);
+    font-size: 13px;
+  }
+  .empty-state h3 { color: var(--ink); margin-bottom: 6px; }
+  .formula-box {
+    background: var(--blue-soft);
+    border-left: 3px solid var(--blue-deep);
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.45;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .formula-box strong {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .formula-box code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: rgba(122,147,184,.18);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .week-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .copy-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink-mute);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+  }
+  .copy-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .saved-pulse { animation: pulse 1.2s ease; }
+  /* month grid */
+  .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .month-grid .dow {
+    background: var(--cream-deep);
+    padding: 10px 8px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .month-cell {
+    min-height: 100px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 8px 6px;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .month-cell:nth-child(7n) { border-right: none; }
+  .month-cell.other { background: var(--cream); color: var(--ink-mute); opacity: .55; }
+  .month-cell.today { background: var(--blue-soft); }
+  .month-cell .day-num {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .month-cell.today .day-num { color: var(--blue-deep); font-weight: 600; }
+  .month-cell .dots {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .month-cell .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .month-cell .dot.tofu { background: var(--tofu); }
+  .month-cell .dot.mofu { background: var(--mofu); }
+  .month-cell .dot.bofu { background: var(--bofu); }
+  .month-cell .ev {
+    font-family: var(--serif);
+    font-size: 11px;
+    line-height: 1.25;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-bottom: 2px;
+    background: var(--pink-soft);
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .month-cell .ev.blue { background: var(--blue-soft); }
+  .month-cell .ev.amber { background: var(--amber-soft); color: var(--amber); }
+  .month-cell .ev.green { background: var(--green-soft); color: var(--green); }
+  .event-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: var(--surface);
+    gap: 12px;
+  }
+  .event-row .ev-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+  }
+  .event-row .ev-meta {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+  .event-row .ev-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  @keyframes pulse { 0% { background: var(--green-soft); } 100% { background: transparent; } }
+  .ai-note {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .week-stats {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    color: var(--ink-soft);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+  }
+  .week-stats .stat strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1;
+    color: var(--ink);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: var(--cream-deep);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 12px 0 0;
+  }
+  .progress-bar > div {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--pink));
+    transition: width .3s ease;
+  }
+  /* serif accent for tagline */
+  .tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-soft);
+    letter-spacing: -0.005em;
+  }
+  /* better label styling */
+  label {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  label .hint {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-mute);
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-left: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="brand">
+      <h1>The Daily<br><em>Post</em></h1>
+      <div class="sub">Content Hub</div>
+    </div>
+    <a class="tab active" data-target="page-week"><span class="ico">📸</span><span>This Week</span></a>
+    <a class="tab" data-target="page-month"><span class="ico">📅</span><span>Month View</span></a>
+    <a class="tab" data-target="page-profile"><span class="ico">💌</span><span>Coach Profile</span></a>
+    <a class="tab" data-target="page-pillars"><span class="ico">📱</span><span>Brand Pillars</span></a>
+    <a class="tab" data-target="page-hooks"><span class="ico">📖</span><span>Hook Bank</span></a>
+    <a class="tab" data-target="page-funnel"><span class="ico">📸</span><span>Content Guidelines</span></a>
+    <a class="tab" data-target="page-settings"><span class="ico">💐</span><span>Settings</span></a>
+    <div class="section-label">Mode</div>
+    <div style="padding: 0 6px;">
+      <div class="toggle" id="mode-toggle">
+        <button data-mode="tailored" class="active">Tailored</button>
+        <button data-mode="raw">Raw hooks</button>
+      </div>
+      <div class="helper-text" style="padding: 6px 4px 0;">Tailored uses your profile to fill in [X] placeholders. Raw shows the raw hook bank.</div>
+    </div>
+  </nav>
+  <main>
+    <!-- ============ THIS WEEK ============ -->
+    <section class="page active" id="page-week">
+      <div class="page-head">
+        <div>
+          <h1>This <em>Week</em></h1>
+          <div class="lede">A 7-day rhythm — three top-of-funnel visibility posts, three middle-of-funnel trust posts, two bottom-of-funnel conversion posts. Generate a full week in one click, or fill in each slot yourself.</div>
+        </div>
+        <div class="actions">
+          <button class="ghost" id="btn-week-prev">‹ Prev</button>
+          <button class="ghost" id="btn-week-this">This week</button>
+          <button class="ghost" id="btn-week-next">Next ›</button>
+          <button class="purple" id="btn-generate-week">✦ Generate week</button>
+        </div>
+      </div>
+      <div class="card" id="week-summary-card" style="padding: 18px 24px; background: linear-gradient(135deg, var(--cream) 0%, var(--blue-soft) 100%); border-color: var(--line);">
+        <div style="display:flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+          <div>
+            <div style="font-family: var(--sans); font-size: 9px; color: var(--ink-mute); font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 4px;">Week of</div>
+            <div id="week-range" style="font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -0.01em; color: var(--ink);"></div>
+          </div>
+          <div class="week-stats">
+            <div class="stat"><strong id="stat-tofu">0</strong>TOFU</div>
+            <div class="stat"><strong id="stat-mofu">0</strong>MOFU</div>
+            <div class="stat"><strong id="stat-bofu">0</strong>BOFU</div>
+            <div class="stat"><strong id="stat-done">0</strong>Ready</div>
+          </div>
+        </div>
+        <div class="progress-bar"><div id="week-progress" style="width: 0%"></div></div>
+      </div>
+      <div id="week-grid"></div>
+    </section>
+
+    <!-- ============ MONTH VIEW ============ -->
+    <section class="page" id="page-month">
+      <div class="page-head">
+        <div>
+          <h1>Month <em>View</em></h1>
+          <div class="lede">A full month at a glance. See where your posts land, plan around launches, and spot weeks that need filling.</div>
+        </div>
+        <div class="actions">
+          <button class="ghost" id="btn-month-prev">‹ Prev</button>
+          <button class="ghost" id="btn-month-this">This month</button>
+          <button class="ghost" id="btn-month-next">Next ›</button>
+          <button class="primary" id="btn-add-event">+ Add launch / event</button>
+        </div>
+      </div>
+      <div class="card" style="background: linear-gradient(135deg, var(--cream) 0%, var(--pink-soft) 100%); border-color: var(--line); padding: 16px 22px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <div style="font-family: var(--sans); font-size: 9px; color: var(--ink-mute); font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 4px;">Viewing</div>
+            <div id="month-title" style="font-family: var(--serif); font-size: 28px; letter-spacing: -0.01em;"></div>
+          </div>
+          <div style="display: flex; gap: 14px; align-items: center; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: var(--ink-soft);">
+            <span style="display:flex; gap: 6px; align-items:center;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--tofu);"></span>TOFU</span>
+            <span style="display:flex; gap: 6px; align-items:center;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--mofu);"></span>MOFU</span>
+            <span style="display:flex; gap: 6px; align-items:center;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--bofu);"></span>BOFU</span>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <div id="month-grid"></div>
+      </div>
+      <div class="card">
+        <h3>Launches &amp; events</h3>
+        <div class="desc">Anything that anchors your content this month — launches, podcast drops, retreats, sales, masterminds, vacations.</div>
+        <div id="event-list" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+
+    <!-- ============ COACH PROFILE ============ -->
+    <section class="page" id="page-profile">
+      <div class="page-head">
+        <div>
+          <h1>Coach <em>Profile</em></h1>
+          <div class="lede">The spine of every hook this hub generates — niche, avatar, core message, and brand pillars. The clearer this is, the more specific every weekly hook will be. Save your profile now, or save multiples if you coach more than one person.</div>
+        </div>
+        <div class="actions">
+          <button id="btn-save-profile-as">Save as profile</button>
+          <button id="btn-load-profile">Load profile</button>
+          <button id="btn-export-profile">Export JSON</button>
+          <button id="btn-import-profile">Import JSON</button>
+          <button id="btn-reset-profile">Reset</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Identity</h3>
+        <div class="desc">The basics — used in headers and to tag generated content.</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Coach name <span class="hint">(or business name)</span></label>
+            <input id="p-name" placeholder="e.g. Jessica Post — The Daily Post" />
+          </div>
+          <div class="field">
+            <label>Instagram handle</label>
+            <input id="p-handle" placeholder="@jessicapostt" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Niche</h3>
+        <div class="desc">The lane you own. Who you help, what you help them do, and the outcome your name keeps coming up for.</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Who I help <span class="hint">the specific person, not "women" or "coaches"</span></label>
+            <input id="p-niche-who" placeholder="e.g. Online coaches who post a lot and don't sign clients" />
+          </div>
+          <div class="field">
+            <label>What I help them achieve <span class="hint">the actual transformation</span></label>
+            <input id="p-niche-achieve" placeholder="e.g. build content that signs clients without burnout" />
+          </div>
+          <div class="field">
+            <label>What problem I solve <span class="hint">specific, not vague</span></label>
+            <input id="p-niche-problem" placeholder="e.g. their content sounds like everyone else's and doesn't convert" />
+          </div>
+          <div class="field">
+            <label>What outcome I'm known for <span class="hint">the relief on the other side</span></label>
+            <input id="p-niche-outcome" placeholder="e.g. coaches who post less and sign more" />
+          </div>
+        </div>
+        <div class="field">
+          <label>What I'm the go-to for <span class="hint">if someone needs ___, my name comes up</span></label>
+          <input id="p-niche-goto" placeholder="e.g. messaging and hooks that actually sound like you" />
+        </div>
+        <div class="formula-box">
+          <strong>I help statement:</strong> <span id="p-niche-statement">I help [WHO] [ACHIEVE OUTCOME]. I solve [PROBLEM] and I'm the go-to for [GO-TO].</span>
+        </div>
+        <div class="field">
+          <label>Why I'm the one to lead this niche</label>
+          <textarea id="p-niche-why" rows="2" placeholder="e.g. I've coached coaches through 100+ launches, I've built brands from 200 followers to fully booked, and I see the pattern in what's actually converting on Instagram right now."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Avatar</h3>
+        <div class="desc">Not a demographic — the real person scrolling at 10pm. What she's debating, what she's avoiding, what would feel like relief.</div>
+        <div class="field">
+          <label>Dominant frustration <span class="hint">what feels heavy / annoying / stuck</span></label>
+          <textarea id="p-av-frustration" rows="2" placeholder="e.g. She's posting 5x a week and still hearing crickets. Her engagement is up but DMs and sales aren't."></textarea>
+        </div>
+        <div class="field">
+          <label>Internal conflict <span class="hint">what she wants but feels bad wanting</span></label>
+          <textarea id="p-av-conflict" rows="2" placeholder="e.g. She wants to be the authority in her niche but doesn't want to come across as 'too much' or salesy."></textarea>
+        </div>
+        <div class="field">
+          <label>Coping behavior <span class="hint">what she does instead of fixing the problem</span></label>
+          <textarea id="p-av-coping" rows="2" placeholder="e.g. Rewrites her bio for the 19th time. Buys another content course. Posts more reels instead of fixing her message."></textarea>
+        </div>
+        <div class="field">
+          <label>Desired emotional payoff <span class="hint">the feeling she's actually chasing</span></label>
+          <textarea id="p-av-payoff" rows="2" placeholder="e.g. To post with certainty. To stop second-guessing every caption. To open Instagram and not feel a pit in her stomach."></textarea>
+        </div>
+        <div class="field">
+          <label>What's on her plate this month <span class="hint">the actual life context she's scrolling from</span></label>
+          <textarea id="p-av-current" rows="2" placeholder="e.g. 14 unpublished drafts. Posted twice this week. Circling a launch but the messaging still feels off and she keeps moving the date."></textarea>
+        </div>
+        <div class="formula-box">
+          <strong>Avatar statement:</strong> <span id="p-avatar-statement">I am speaking to the woman who is [...], feels [...], and is currently [...].</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Core message</h3>
+        <div class="desc">The thing you say that makes someone feel deeply seen — the line every post traces back to.</div>
+        <div class="formula-box">
+          <strong>The pattern:</strong> name where they think they are → expose what's actually happening → name the hidden cost → show who they get to become instead.
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>What they think the problem is</label>
+            <textarea id="p-msg-think" rows="2" placeholder="e.g. They think they need to post more or learn the algorithm."></textarea>
+          </div>
+          <div class="field">
+            <label>What's actually happening</label>
+            <textarea id="p-msg-actual" rows="2" placeholder="e.g. Their content sounds generic — there's no point of view, no reason for someone to stop scrolling."></textarea>
+          </div>
+          <div class="field">
+            <label>The hidden cost of staying here</label>
+            <textarea id="p-msg-cost" rows="2" placeholder="e.g. They keep posting into the void, second-guessing every caption, and watching less-experienced people sign their dream clients."></textarea>
+          </div>
+          <div class="field">
+            <label>Who they get to become instead</label>
+            <textarea id="p-msg-works" rows="2" placeholder="e.g. The woman whose content sounds undeniably like her — and signs clients from her stories every week."></textarea>
+          </div>
+        </div>
+        <div class="field">
+          <label>My core message <span class="hint">one or two sentences — the distillation</span></label>
+          <textarea id="p-msg-core" rows="2" placeholder="e.g. I help online coaches turn their content into a client-signing machine by building a brand and message that actually sounds like them — no burnout, no algorithm gymnastics."></textarea>
+        </div>
+        <div class="field">
+          <label>What I can't stand seeing in my space <span class="hint">your hot take / what you stand against</span></label>
+          <textarea id="p-msg-villain" rows="2" placeholder="e.g. Strategists teaching cold DM scripts and 'post 3x a day' as if more volume fixes generic positioning."></textarea>
+        </div>
+        <div class="field">
+          <label>Stories that shaped this <span class="hint">2–3 moments — fodder for hooks and posts</span></label>
+          <textarea id="p-msg-stories" rows="3" placeholder="e.g. The launch I burnt myself out on and still flopped. The client who went from 600 followers to fully booked in 90 days. The week I stopped posting daily and signed three clients."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Brand voice</h3>
+        <div class="desc">How you sound when you write — so generated hooks and captions feel like you, not a generic coach.</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Tone in 3–5 words <span class="hint">e.g. warm, direct, witty, no-bullshit</span></label>
+            <input id="p-voice-tone" placeholder="warm, direct, slightly cheeky" />
+          </div>
+          <div class="field">
+            <label>Vibe / energy <span class="hint">the version of you that writes the post</span></label>
+            <input id="p-voice-vibe" placeholder="e.g. older sister who loves you and won't lie to you" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Words and phrases I love <span class="hint">comma-separated — your signature words</span></label>
+          <textarea id="p-voice-love" rows="2" placeholder="e.g. babe, lowkey, real talk, here's the thing, fkn"></textarea>
+        </div>
+        <div class="field">
+          <label>Words and phrases I avoid <span class="hint">corporate-speak, cringe phrases, off-brand language</span></label>
+          <textarea id="p-voice-avoid" rows="2" placeholder="e.g. unlock, leverage, manifestation, level up, journey"></textarea>
+        </div>
+        <div class="field">
+          <label>Signature openers <span class="hint">how you tend to start a post or video</span></label>
+          <textarea id="p-voice-openers" rows="2" placeholder="e.g. 'Real talk —', 'Babe, no.', 'Here's what nobody is saying...'"></textarea>
+        </div>
+        <div class="field">
+          <label>Caption examples that worked <span class="hint">paste 3–5 of your best, most you-sounding captions, separated by <code>---</code> on its own line</span></label>
+          <textarea id="p-voice-sample" rows="14" placeholder="Paste 3–5 captions you've written that sound 100% like you. Separate each with --- on its own line.
+
+The more examples you give, the more every generated hook, idea, and caption will sound like you instead of like a generic coach.
+
+Example format:
+
+Caption #1 here. Real one. Full thing. Line breaks and all.
+
+---
+
+Caption #2 here. Different post. Different topic. Same voice."></textarea>
+          <div class="helper-text" style="margin-top: 6px;">↳ The AI uses these as the gold standard for sentence rhythm, paragraph length, line breaks, and signature phrases. 3+ examples ≫ 1 example.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Core offer</h3>
+        <div class="desc">Your signature program. Every BOFU caption pulls from this — name, price, what's included, current urgency, and the exact CTA you want people to take.</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Offer name</label>
+            <input id="p-offer-name" placeholder="e.g. The Daily Post Hub" />
+          </div>
+          <div class="field">
+            <label>Price <span class="hint">whatever they need to know to decide</span></label>
+            <input id="p-offer-price" placeholder="e.g. $97 one-time · or $27/month" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Who it's for <span class="hint">one sentence — the version of your avatar who buys this</span></label>
+          <input id="p-offer-for" placeholder="e.g. Online coaches who want to post less and sign more — without sounding like every other coach on Instagram" />
+        </div>
+        <div class="field">
+          <label>What's included <span class="hint">actual skills, deliverables, the energy of the room</span></label>
+          <textarea id="p-offer-includes" rows="3" placeholder="e.g. The full Daily Post dashboard. 350+ scroll-stopping hooks organized by purpose. AI hook + caption generator trained on your brand voice. Weekly content calendar. Brand pillars + funnel guide. Talking-head frameworks."></textarea>
+        </div>
+        <div class="field">
+          <label>Recent client wins <span class="hint">specific results — these show up in BOFU captions</span></label>
+          <textarea id="p-offer-wins" rows="3" placeholder="e.g. A Reel that hit 500 saves and 87 DMs in 48 hours. A carousel that drove 150 opt-ins overnight. A post that signed 3 clients in a week — no launch, no funnel."></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Current urgency / promo <span class="hint">deadline, price increase, bonus</span></label>
+            <input id="p-offer-promo" placeholder="e.g. Founding member price ends Friday. PIF gets a 1:1 brand voice audit." />
+          </div>
+          <div class="field">
+            <label>CTA <span class="hint">the exact action you ask for at the end of BOFU posts</span></label>
+            <input id="p-offer-cta" placeholder="e.g. Comment HUB to grab it · DM me POST" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BRAND PILLARS ============ -->
+    <section class="page" id="page-pillars">
+      <div class="page-head">
+        <div>
+          <h1>Brand <em>Pillars</em></h1>
+          <div class="lede">The four lenses your content gets expressed through. Different angle, same person.</div>
+        </div>
+        <div class="actions">
+          <button id="btn-add-pillar">+ Add pillar</button>
+          <button id="btn-reset-pillars" class="ghost">Reset</button>
+        </div>
+      </div>
+      <div class="card" style="background: linear-gradient(135deg, var(--cream) 0%, var(--pink-soft) 100%); border-color: var(--line);">
+        <h3>How to think about your pillars</h3>
+        <div class="desc">Pillars aren't content buckets ("educational," "lifestyle," "fitness") — they're lenses. Each one is a part of how you see the world that your audience associates with you.</div>
+        <p style="font-size: 13px; line-height: 1.6; margin: 0 0 6px;">Ask yourself:</p>
+        <ul style="font-size: 13px; line-height: 1.7; margin: 0 0 10px; padding-left: 18px;">
+          <li>Where do people already associate me with authority?</li>
+          <li>Where do my standards show up <em>outside</em> my niche — in how I dress, eat, lead, spend, rest?</li>
+          <li>What do I have strong opinions about that I don't get tired of talking about?</li>
+          <li>What areas of my life reinforce my credibility in the others?</li>
+        </ul>
+        <p style="font-size: 13px; line-height: 1.6; margin: 0;">If someone followed you for a year and removed your niche, your pillars should still make sense. That's the test. Three to five is the sweet spot — fewer feels narrow, more starts to dilute.</p>
+      </div>
+      <div id="pillar-list"></div>
+    </section>
+
+    <!-- ============ HOOK BANK ============ -->
+    <section class="page" id="page-hooks">
+      <div class="page-head">
+        <div>
+          <h1>Hook <em>Bank</em></h1>
+          <div class="lede">Two hundred-plus verbal hooks across ten emotional purposes, plus visual and subliminal delivery tactics. Filter, search, copy, or click <em>Use →</em> to drop one straight into a weekly slot.</div>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <input id="hook-search" placeholder="Search hooks..." />
+        <select id="hook-filter-type">
+          <option value="">All types</option>
+          <option value="verbal">Verbal hooks</option>
+          <option value="visual">Visual / subliminal</option>
+        </select>
+        <select id="hook-filter-purpose">
+          <option value="">All purposes</option>
+        </select>
+        <select id="hook-filter-funnel">
+          <option value="">All funnel stages</option>
+          <option value="TOFU">TOFU</option>
+          <option value="MOFU">MOFU</option>
+          <option value="BOFU">BOFU</option>
+        </select>
+        <span id="hook-count" class="small-text"></span>
+      </div>
+      <div id="hook-list" class="hook-list"></div>
+    </section>
+
+    <!-- ============ CONTENT GUIDELINES ============ -->
+    <section class="page" id="page-funnel">
+      <div class="page-head">
+        <div>
+          <h1>Content <em>Guidelines</em></h1>
+          <div class="lede">What each funnel stage is actually doing — plus the talking-head frameworks I use for yap videos that actually convert.</div>
+        </div>
+      </div>
+
+      <h2 style="margin: 8px 0 14px; font-size: 22px;">The funnel stages</h2>
+
+      <div class="card">
+        <h3><span class="pill tofu">TOFU</span> &nbsp;Top of Funnel — Visibility</h3>
+        <div class="desc"><strong>Goal:</strong> "This person understands me." Identity-led, emotion-forward, slightly confrontational. No teaching. No fixing. Just recognition.</div>
+        <p><strong>Cadence:</strong> 3x/week.</p>
+        <p><strong>Hook patterns:</strong></p>
+        <ul>
+          <li>"You're not ___ — you're ___."</li>
+          <li>"You think the problem is ___. It's actually ___."</li>
+          <li>"This is for women who are done ___."</li>
+          <li>"The version of you that gets results doesn't ___."</li>
+          <li>"What I believe most people in [niche] are too afraid to say..."</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="pill mofu">MOFU</span> &nbsp;Middle of Funnel — Trust + Authority</h3>
+        <div class="desc"><strong>Goal:</strong> "I trust how this person thinks." Process, differentiation, frameworks, behind-the-scenes thinking. Stabilizing.</div>
+        <p><strong>Cadence:</strong> 3x/week.</p>
+        <p><strong>Hook patterns:</strong></p>
+        <ul>
+          <li>"Most people approach ___ like ___. I do it like ___."</li>
+          <li>"If you've tried ___ and it didn't work, it's not because ___. It's because ___."</li>
+          <li>"Here's what actually needs to happen before ___ works."</li>
+          <li>"The reason ___ keeps failing is ___."</li>
+          <li>"This is the order things have to happen — ___ before ___."</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="pill bofu">BOFU</span> &nbsp;Bottom of Funnel — Conversion</h3>
+        <div class="desc"><strong>Goal:</strong> "I want her way." Decision-forward, proof, objection-confronting, fit-filtering. Activating.</div>
+        <p><strong>Cadence:</strong> 2x/week.</p>
+        <p><strong>Hook patterns:</strong></p>
+        <ul>
+          <li>"This is NOT for women who want ___."</li>
+          <li>"Here's what changed when [client] stopped ___ and started ___."</li>
+          <li>"If you're worried about ___, here's the truth."</li>
+          <li>"What another year of ___ actually costs you."</li>
+          <li>"My best clients all have one thing in common..."</li>
+        </ul>
+      </div>
+
+      <h2 style="margin: 26px 0 6px; font-size: 26px;"><em>Yap videos</em> that actually convert</h2>
+      <p class="lede" style="margin: 0 0 18px;">Talking head content is the fastest way to build connection, authority, and trust — but only when it's structured. The problem isn't that you're talking too much. It's that you're talking without a container. Every yap video needs a hook that earns the watch, a structure that builds momentum, and a landing that moves people.</p>
+
+      <div class="card" style="background: var(--cream); border-color: var(--line);">
+        <h3>What goes wrong &amp; the small shifts</h3>
+        <div class="desc">Most yap video problems show up in the data before you can hear them.</div>
+        <div style="display:grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px;">
+          <div style="border-left: 3px solid var(--blue); padding: 10px 14px; background: var(--surface); border-radius: 4px;">
+            <div style="font-family: var(--serif); font-size: 16px; margin-bottom: 2px;">📉 Watch time drops after 3 seconds</div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute); margin-bottom: 6px; font-weight: 600;">High reach, terrible retention</div>
+            <p style="font-size: 13px; margin: 0 0 6px;">Your hook said 'watch this' and your opening didn't deliver. You warmed up when you should've opened with the fire.</p>
+            <p style="font-size: 13px; margin: 0; font-weight: 600;">↪ Cut your first 5 sentences. Your real hook is usually sentence 6. Start mid-thought, not at the beginning.</p>
+          </div>
+          <div style="border-left: 3px solid var(--blue); padding: 10px 14px; background: var(--surface); border-radius: 4px;">
+            <div style="font-family: var(--serif); font-size: 16px; margin-bottom: 2px;">🦗 No one comments</div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute); margin-bottom: 6px; font-weight: 600;">Views exist but crickets</div>
+            <p style="font-size: 13px; margin: 0 0 6px;">You gave them information but didn't open a conversation. Comments require an emotional reaction or a direct invitation.</p>
+            <p style="font-size: 13px; margin: 0; font-weight: 600;">↪ End with a question they can answer in one sentence. Or make a claim just controversial enough that they have to respond.</p>
+          </div>
+          <div style="border-left: 3px solid var(--blue); padding: 10px 14px; background: var(--surface); border-radius: 4px;">
+            <div style="font-family: var(--serif); font-size: 16px; margin-bottom: 2px;">📌 Saves only — no DMs or sales</div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute); margin-bottom: 6px; font-weight: 600;">Strong value, zero conversions</div>
+            <p style="font-size: 13px; margin: 0 0 6px;">You became a resource. They're saving your content like a Pinterest board, not feeling a pull toward working with you.</p>
+            <p style="font-size: 13px; margin: 0; font-weight: 600;">↪ Add your POV to every takeaway. Not just WHAT to do — WHY you specifically believe it. Make it a conversation, not a tutorial.</p>
+          </div>
+          <div style="border-left: 3px solid var(--blue); padding: 10px 14px; background: var(--surface); border-radius: 4px;">
+            <div style="font-family: var(--serif); font-size: 16px; margin-bottom: 2px;">😵 Too much info — they tune out</div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute); margin-bottom: 6px; font-weight: 600;">People drop off mid-video</div>
+            <p style="font-size: 13px; margin: 0 0 6px;">You treated one video like a masterclass. More points doesn't equal more value — it dilutes the one thing that was going to land.</p>
+            <p style="font-size: 13px; margin: 0; font-weight: 600;">↪ Write out everything you want to say — then delete all but one point. Save the rest for 4 more videos.</p>
+          </div>
+          <div style="border-left: 3px solid var(--blue); padding: 10px 14px; background: var(--surface); border-radius: 4px;">
+            <div style="font-family: var(--serif); font-size: 16px; margin-bottom: 2px;">⏳ Long videos underperform</div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute); margin-bottom: 6px; font-weight: 600;">3+ min videos get skipped</div>
+            <p style="font-size: 13px; margin: 0 0 6px;">Length isn't the issue — earned length is. A 3-minute video works when you've given them a reason to stay every 30 seconds. Most don't.</p>
+            <p style="font-size: 13px; margin: 0; font-weight: 600;">↪ Every 30 seconds, give a micro-payoff: a revelation, a surprising stat, a pattern interrupt. If you can't, cut that section.</p>
+          </div>
+          <div style="border-left: 3px solid var(--blue); padding: 10px 14px; background: var(--surface); border-radius: 4px;">
+            <div style="font-family: var(--serif); font-size: 16px; margin-bottom: 2px;">❓ No one knew what to do next</div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute); margin-bottom: 6px; font-weight: 600;">No CTA clarity</div>
+            <p style="font-size: 13px; margin: 0 0 6px;">You either had no CTA, buried it, or gave three different ones and they picked none. Confused people do nothing.</p>
+            <p style="font-size: 13px; margin: 0; font-weight: 600;">↪ One CTA per video. Say it clearly at the end. 'DM me X' outperforms 'link in bio' every single time.</p>
+          </div>
+        </div>
+        <div style="margin-top: 14px; padding: 12px 16px; background: var(--ink); color: var(--cream); border-radius: 6px; font-family: var(--serif); font-size: 15px; line-height: 1.5;">
+          <strong style="display:block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; font-family: var(--sans);">The pattern under all of it</strong>
+          Every problem traces back to no clear destination. You know where you want them to go. They don't. Your job in every yap video is to walk them from where they are right now to the next step — with clarity, not with volume.
+        </div>
+      </div>
+
+      <h2 style="margin: 26px 0 14px; font-size: 22px;">The 3 frameworks</h2>
+      <p class="lede" style="margin: 0 0 18px;">Pick the right framework for what you're trying to do — build connection, establish authority, or convert. Each one keeps you tight, clear, and moving.</p>
+
+      <div class="card">
+        <div style="display:flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 4px;">
+          <div>
+            <div style="font-size: 11px; letter-spacing: 0.12em; color: var(--ink-mute); font-weight: 600; text-transform: uppercase;">Framework 01 · The Authority Builder</div>
+            <h3 style="margin-top: 4px; font-size: 24px;">Hook → Truth → Shift → CTA</h3>
+            <div class="desc" style="margin: 6px 0 0;">Hot takes · callouts · industry opinions</div>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <span class="pill" style="background: var(--blue-soft); color: var(--blue-deep);">Build authority</span>
+            <span class="pill" style="background: var(--pink-soft); color: var(--pink-deep);">Spark comments</span>
+          </div>
+        </div>
+        <ol style="font-size: 13px; line-height: 1.65; padding-left: 20px; margin: 14px 0 0;">
+          <li><strong>HOOK</strong> — Earn the watch in 3 seconds. Say the thing they didn't expect. Lead with a tension point, a callout, or a bold claim. No warm-up.<br><em style="color: var(--ink-mute);">"What you think is doable consistency is actually avoidance"</em></li>
+          <li style="margin-top: 8px;"><strong>TRUTH</strong> — In 30–45 seconds, name exactly what's happening and why it matters. One problem only. Don't branch.<br><em style="color: var(--ink-mute);">"Most people post when they feel like it and call that showing up. But your audience can't build a relationship with someone who disappears for 72 hours every 5 to 7 business days."</em></li>
+          <li style="margin-top: 8px;"><strong>SHIFT</strong> — Your value delivery. One clear insight or mindset shift. Not a list — one thing that lands.<br><em style="color: var(--ink-mute);">"Consistency isn't about volume. It's about making a promise to your audience and keeping it."</em></li>
+          <li style="margin-top: 8px;"><strong>CTA</strong> — One action. Comment, save, share, or DM. Match it to the energy of the video. Don't tack it on — make it feel natural.<br><em style="color: var(--ink-mute);">"Comment the amount of posts a week you're committing to."</em></li>
+        </ol>
+        <div style="margin-top: 12px; font-family: var(--sans); font-size: 11px; color: var(--ink-mute); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;">⏱ Sweet spot: 60–90 seconds</div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 4px;">
+          <div>
+            <div style="font-size: 11px; letter-spacing: 0.12em; color: var(--ink-mute); font-weight: 600; text-transform: uppercase;">Framework 02 · The Connection Builder</div>
+            <h3 style="margin-top: 4px; font-size: 24px;">Relatable Open → Story → Lesson → Offer</h3>
+            <div class="desc" style="margin: 6px 0 0;">Personal stories · behind the scenes · vulnerable moments</div>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <span class="pill" style="background: var(--pink-soft); color: var(--pink-deep);">Parasocial trust</span>
+            <span class="pill" style="background: var(--cream-deep); color: var(--ink-soft);">Warm to sale</span>
+          </div>
+        </div>
+        <ol style="font-size: 13px; line-height: 1.65; padding-left: 20px; margin: 14px 0 0;">
+          <li><strong>RELATABLE OPEN</strong> — Start with something they recognize in themselves. Not your intro — their situation.<br><em style="color: var(--ink-mute);">"I bet you wouldn't expect this from me but… last week I almost didn't post. I had the content, the time, and I just… didn't."</em></li>
+          <li style="margin-top: 8px;"><strong>STORY</strong> — Keep it tight. Specific details build trust. Vague stories feel performative. You want them to feel like they're on the couch with you.<br><em style="color: var(--ink-mute);">"I opened my drafts and saw 11 videos I'd recorded and never posted. And I realized — I wasn't scared to post, I was scared it wasn't going to be good enough."</em></li>
+          <li style="margin-top: 8px;"><strong>LESSON</strong> — Where you earn the watch. The lesson needs to be transferable — something they can take into their own life or business.<br><em style="color: var(--ink-mute);">"Perfectionism doesn't care about your content strategy. It'll eat your whole month if you let it. Done beats perfect every single time."</em></li>
+          <li style="margin-top: 8px;"><strong>OFFER</strong> — Connection videos convert when you give them somewhere to go. It doesn't have to be a sale — it can be a conversation.<br><em style="color: var(--ink-mute);">"If you're sitting on content right now, DM me the word STUCK and let's figure out what's holding you back."</em></li>
+        </ol>
+        <div style="margin-top: 12px; font-family: var(--sans); font-size: 11px; color: var(--ink-mute); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;">⏱ Sweet spot: 60 seconds–2 minutes</div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 4px;">
+          <div>
+            <div style="font-size: 11px; letter-spacing: 0.12em; color: var(--ink-mute); font-weight: 600; text-transform: uppercase;">Framework 03 · The Converter</div>
+            <h3 style="margin-top: 4px; font-size: 24px;">Problem → Why It Happens → Simple Fix → Next Step</h3>
+            <div class="desc" style="margin: 6px 0 0;">Educational content that moves people to action</div>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <span class="pill" style="background: var(--blue-soft); color: var(--blue-deep);">Establish expertise</span>
+            <span class="pill" style="background: var(--pink-soft); color: var(--pink-deep);">Drive sales</span>
+          </div>
+        </div>
+        <ol style="font-size: 13px; line-height: 1.65; padding-left: 20px; margin: 14px 0 0;">
+          <li><strong>PROBLEM</strong> — Use their language, not yours. The more specific, the faster they feel seen and keep watching.<br><em style="color: var(--ink-mute);">"If you're getting saves and no sales, posting consistently and still not growing — I know exactly what's happening."</em></li>
+          <li style="margin-top: 8px;"><strong>WHY IT HAPPENS</strong> — Don't just diagnose — explain the root cause. This is where you separate yourself from everyone else talking about the same problem.<br><em style="color: var(--ink-mute);">"It's not your content quality. It's that your content isn't leading anywhere. There's no bridge from 'that was helpful' to 'I need to work with her.'"</em></li>
+          <li style="margin-top: 8px;"><strong>SIMPLE FIX</strong> — Resist the urge to give them everything. One clear, actionable shift is worth more than a list they'll forget.<br><em style="color: var(--ink-mute);">"Every piece of content needs a next step. Even if it's just 'DM me this word' — give them a door to walk through."</em></li>
+          <li style="margin-top: 8px;"><strong>NEXT STEP</strong> — Your conversion moment. Lower the barrier. Make it feel like the obvious thing to do after everything they just heard.<br><em style="color: var(--ink-mute);">"I'm opening 3 spots this week for a content strategy audit. DM me AUDIT and I'll tell you if you're a fit."</em></li>
+        </ol>
+        <div style="margin-top: 12px; font-family: var(--sans); font-size: 11px; color: var(--ink-mute); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;">⏱ Sweet spot: 60–90 seconds</div>
+      </div>
+
+      <div class="card" style="background: var(--ink); color: var(--cream); border-color: var(--ink);">
+        <h3 style="color: var(--cream);">The non-negotiables — every video, every time</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px;">
+          <div style="background: rgba(253,248,243,.08); padding: 10px 12px; border-radius: 6px;"><div style="font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 2px;">Rule 1</div><div style="font-family: var(--serif); font-size: 16px;">Hook in second 1</div></div>
+          <div style="background: rgba(253,248,243,.08); padding: 10px 12px; border-radius: 6px;"><div style="font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 2px;">Rule 2</div><div style="font-family: var(--serif); font-size: 16px;">1 point max</div></div>
+          <div style="background: rgba(253,248,243,.08); padding: 10px 12px; border-radius: 6px;"><div style="font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 2px;">Rule 3</div><div style="font-family: var(--serif); font-size: 16px;">1 CTA only</div></div>
+          <div style="background: rgba(253,248,243,.08); padding: 10px 12px; border-radius: 6px;"><div style="font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 2px;">Rule 4</div><div style="font-family: var(--serif); font-size: 16px;">60–90 sec sweet spot</div></div>
+          <div style="background: rgba(253,248,243,.08); padding: 10px 12px; border-radius: 6px;"><div style="font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 2px;">Rule 5</div><div style="font-family: var(--serif); font-size: 16px;">DM keyword &gt; link in bio</div></div>
+          <div style="background: rgba(253,248,243,.08); padding: 10px 12px; border-radius: 6px;"><div style="font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 2px;">Rule 6</div><div style="font-family: var(--serif); font-size: 16px;">End strong, not soft</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Pre-record checklist</h3>
+        <div class="desc">Before you hit record on any yap video.</div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-top: 8px; font-size: 13px; line-height: 1.7;">
+          <label style="font-family: var(--sans); font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink); display: flex; gap: 8px; align-items: flex-start;"><input type="checkbox" style="margin-top: 4px; width: auto;" /> Do I know which framework I'm using?</label>
+          <label style="font-family: var(--sans); font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink); display: flex; gap: 8px; align-items: flex-start;"><input type="checkbox" style="margin-top: 4px; width: auto;" /> Can I say my hook in under 5 words?</label>
+          <label style="font-family: var(--sans); font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink); display: flex; gap: 8px; align-items: flex-start;"><input type="checkbox" style="margin-top: 4px; width: auto;" /> Am I making ONE point only?</label>
+          <label style="font-family: var(--sans); font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink); display: flex; gap: 8px; align-items: flex-start;"><input type="checkbox" style="margin-top: 4px; width: auto;" /> Do I have a specific CTA ready?</label>
+          <label style="font-family: var(--sans); font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink); display: flex; gap: 8px; align-items: flex-start;"><input type="checkbox" style="margin-top: 4px; width: auto;" /> Have I cut my warm-up sentences?</label>
+          <label style="font-family: var(--sans); font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink); display: flex; gap: 8px; align-items: flex-start;"><input type="checkbox" style="margin-top: 4px; width: auto;" /> Does the video end strong — not trail off?</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="page" id="page-settings">
+      <div class="page-head">
+        <div>
+          <h1><em>Settings</em></h1>
+          <div class="lede">AI setup, profile management, and data export. Everything is stored locally on your computer — nothing leaves this hub except the prompts you send to your chosen AI provider.</div>
+        </div>
+      </div>
+
+      <div class="card" id="ai-settings-card">
+        <h3>AI generation</h3>
+        <div class="desc">The Generate buttons need an AI provider. Add your own API key — it lives on this device only and is never sent anywhere except the provider you choose. Most users spend less than $5/month.</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Provider</label>
+            <select id="ai-provider">
+              <option value="none">None — use hook bank only</option>
+              <option value="anthropic">Anthropic (Claude)</option>
+              <option value="openai">OpenAI (GPT)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Model</label>
+            <select id="ai-model"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>API key <span class="hint">stored only on this device</span></label>
+          <input type="password" id="ai-key" placeholder="sk-... or sk-ant-..." autocomplete="off" />
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <button id="btn-ai-test" class="primary">Test connection</button>
+          <button id="btn-ai-clear" class="ghost">Clear key</button>
+          <span id="ai-status" class="small-text"></span>
+        </div>
+        <details style="margin-top: 16px;">
+          <summary>How to get an API key</summary>
+          <div style="font-size: 13px; line-height: 1.65; margin-top: 12px; color: var(--ink-soft);">
+            <p style="margin: 0 0 12px;"><strong>Anthropic (Claude) — recommended:</strong></p>
+            <ol style="padding-left: 20px; margin: 0 0 12px;">
+              <li>Go to <a href="https://console.anthropic.com" target="_blank" style="color: var(--blue-deep);">console.anthropic.com</a> and sign up.</li>
+              <li>Click your profile → <em>API Keys</em> → <em>Create Key</em>. Copy it (starts with <code>sk-ant-</code>).</li>
+              <li>Add billing — most users add $5–10 to start.</li>
+              <li>Paste the key above and hit Test.</li>
+            </ol>
+            <p style="margin: 0 0 12px;"><strong>OpenAI (GPT):</strong></p>
+            <ol style="padding-left: 20px; margin: 0;">
+              <li>Go to <a href="https://platform.openai.com/api-keys" target="_blank" style="color: var(--blue-deep);">platform.openai.com/api-keys</a> and sign up.</li>
+              <li>Click <em>Create new secret key</em>. Copy it (starts with <code>sk-</code>).</li>
+              <li>Add billing in the Billing section.</li>
+              <li>Paste the key above and hit Test.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>Saved profiles</h3>
+        <div class="desc">If you coach multiple people, save each one as a profile and switch between them. Useful for the hybrid use case.</div>
+        <div id="profile-list" style="margin-top: 8px;"></div>
+        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="btn-settings-save-as">Save current as new profile</button>
+          <button id="btn-settings-export-all">Export everything (JSON)</button>
+          <button id="btn-settings-import-all">Import JSON</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Reset</h3>
+        <div class="desc">Wipe specific things or start completely fresh.</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="btn-settings-clear-week">Clear this week's calendar</button>
+          <button id="btn-settings-clear-all-weeks">Clear all weeks</button>
+          <button id="btn-settings-clear-everything" style="border-color: #dc2626; color: #dc2626;">Wipe everything</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>About</h3>
+        <p class="small-text">The Daily Post — your hub for weekly content planning. Includes 200+ scroll-stopping hooks across 10 emotional purposes and 100+ visual / subliminal delivery tactics. Weekly cadence: 3 TOFU + 3 MOFU + 2 BOFU, Monday through Sunday.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+/* =========================================================================
+   DATA: Hook bank (Scroll-Stopping Hooks 200+ + Julia Broome Hook Bank)
+   ========================================================================= */
+const HOOKS = [];
+
+// --- Verbal hooks: Storytelling (TOFU)
+[
+  "I wasn't supposed to tell anyone this, but here we are.",
+  "The version of me from 2 years ago wouldn't recognize this life.",
+  "I said yes before I knew what I was agreeing to — here's how it went.",
+  "The day everything changed started completely normally.",
+  "Nobody warned me this would happen. So I'm warning you.",
+  "I spent [X] months pretending I had it together. I didn't.",
+  "The thing I never expected was that I'd end up here.",
+  "I made a decision that everyone around me thought was a mistake. They weren't entirely wrong.",
+  "There's one moment I keep coming back to that changed how I see everything.",
+  "I almost quit [X] times before something finally clicked.",
+  "I told myself I'd never do this. Then life had other plans.",
+  "The email I got last Tuesday completely derailed my week — in the best way.",
+  "For [X] years I carried this quietly. Today I'm putting it down.",
+  "I used to be the person in the comments judging people who did this.",
+  "Something happened this week that I need to talk about.",
+  "I didn't plan to share this, but I keep getting the same question.",
+  "I'll be honest — the first [X] months were brutal.",
+  "The day I stopped apologizing for how I live is the day things got better.",
+  "I was sitting in my car in the parking lot when I finally admitted it.",
+  "Here's the version of the story I've never told publicly."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "Storytelling", funnel: "TOFU", text: t}));
+
+// --- Verbal hooks: Connection (TOFU)
+[
+  "If you've ever felt like you're doing everything right and it's still not working — this is for you.",
+  "Nobody talks about the part where you're in the middle and it just feels like chaos.",
+  "You're not behind. You're just not where you thought you'd be by now.",
+  "This is for the person who's been quietly grinding with no one cheering them on.",
+  "If you've been carrying something heavy lately, I see you.",
+  "The version of you that got you here was doing the best it could.",
+  "I think a lot of us grew up believing [X] and it's done real damage.",
+  "Can we normalize not having it figured out by [age/stage]?",
+  "If you've ever felt like you're the only one struggling with [X], you're not.",
+  "I have a feeling some of you needed to see this today.",
+  "The thing no one tells you about [experience] is how lonely it can feel.",
+  "To the person scrolling this at [time] wondering if it's going to get better — it does.",
+  "We don't talk enough about what it actually costs to [pursue thing].",
+  "Some of you are going to see yourself in this. That's intentional.",
+  "The pressure to have your life together by [X] is made up and we should say that more.",
+  "I know what it feels like to put in the work and still not see the results yet.",
+  "This one's for the people who are tired of starting over.",
+  "If your situation looks nothing like the 'success stories' you keep seeing — I get it.",
+  "You've probably been told [common advice] and I just want to say — it's more complicated than that.",
+  "I spent a long time feeling embarrassed about where I was. I'm done with that."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "Connection", funnel: "TOFU", text: t}));
+
+// --- Verbal hooks: Hot Takes (TOFU)
+[
+  "Unpopular opinion: the advice everyone gives about [X] is actually holding people back.",
+  "I'll say what everyone's thinking — [common belief] is mostly a lie we tell ourselves.",
+  "The [X] era is over and I'm tired of pretending it isn't.",
+  "Most [people in niche] don't want you to know this because it makes their job irrelevant.",
+  "We've been doing [X] wrong for years and the proof is in the results.",
+  "Stop listening to people who succeeded in a different era and are pretending the rules haven't changed.",
+  "The whole [popular trend] conversation is missing the most important point.",
+  "I'm going to get some pushback for this but [X] is genuinely overrated.",
+  "The uncomfortable truth about [topic] is that most people don't want to hear the real answer.",
+  "Not everything needs to be optimized and we've lost our minds for pretending otherwise.",
+  "The [X] advice that keeps going viral is actually the reason people stay stuck.",
+  "Hot take: the people most confident about [topic] are often the least qualified to speak on it.",
+  "I've watched people follow the 'right' path and I'm convinced it's wrong.",
+  "The reason [X] isn't working for you isn't what everyone says it is.",
+  "We celebrate [X] as success and it's genuinely not.",
+  "Some things are popular because they're easy to sell, not because they work.",
+  "The [X] industry has a vested interest in keeping you confused — let's talk about that.",
+  "What people call [positive label] is sometimes just [real thing] with better PR.",
+  "I'm done pretending that [common practice] is neutral. It isn't.",
+  "The bar is so low for [X] that we're calling basic things impressive."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "Hot Take", funnel: "TOFU", text: t}));
+
+// --- Verbal hooks: Perspective Shift (MOFU)
+[
+  "What if the thing you think is your problem is actually your solution?",
+  "The reason [X] feels so hard is that we're measuring the wrong thing.",
+  "Reframe: [common struggle] isn't a flaw. It's a signal.",
+  "Everyone's optimizing for the wrong outcome and nobody's saying it.",
+  "You're not resistant to change. You're attached to the version of yourself that made sense before.",
+  "The goal isn't to never struggle. The goal is to struggle toward something that matters.",
+  "What most people call failure is just data that hasn't been processed yet.",
+  "We talk about [X] like it's permanent when it's almost always temporary.",
+  "The problem isn't that you lack motivation. The problem is what you've been trying to motivate yourself toward.",
+  "Nobody talks about the cost of staying comfortable. It's higher than the cost of trying.",
+  "Your slowest progress is still progress. The speed is not the point.",
+  "Stop asking 'why is this happening to me' and start asking 'what is this making room for.'",
+  "The version of [thing] you've been chasing might not be what you actually want.",
+  "What looks like inconsistency from the outside is sometimes just honesty from the inside.",
+  "The expectations you're falling short of — whose expectations are they, really?",
+  "There's a version of this situation where everything is working exactly as it should.",
+  "What if the reason [X] hasn't worked isn't effort but direction?",
+  "You don't need more information. You need to act on what you already know.",
+  "Sometimes the thing we're avoiding is the only thing that will actually help.",
+  "What you're calling a plateau might actually be your new baseline."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "Perspective Shift", funnel: "MOFU", text: t}));
+
+// --- Verbal hooks: Identity (TOFU)
+[
+  "This is specifically for the person who does everything for everyone except themselves.",
+  "If you're the type who overthinks and still somehow underprepares — welcome.",
+  "This is for the 'I'll start Monday' person who's been starting on Monday for months.",
+  "For the person who's great at giving advice and terrible at taking their own.",
+  "If your biggest obstacle is yourself, keep watching.",
+  "This is for the quietly ambitious person who doesn't talk about their goals because what if it doesn't work.",
+  "For anyone who's been called 'too much' and secretly took it as a compliment.",
+  "If you're someone who has to understand the 'why' before you can commit — this is going to make sense to you.",
+  "This is for the people who are high-functioning and quietly overwhelmed.",
+  "For anyone who has gotten further than they expected and somehow feels less sure of themselves.",
+  "This is for the person who's restarting something they've restarted before.",
+  "If you've ever talked yourself out of something good because it felt too easy — hi, me too.",
+  "For anyone who learned to be capable because they had no other choice.",
+  "This is for the person who's been 'almost ready' for a really long time.",
+  "If you know what you need to do and you're just not doing it — this is why.",
+  "For the person who documents their life but never lets people see the hard parts.",
+  "This is for the person who picks up new skills quickly and drops them just as fast.",
+  "For anyone who functions best under pressure and creates pressure when there isn't any.",
+  "If you're someone who needs to see it to believe it — I'm about to show you.",
+  "This is for the 'I should really share this more' person who still isn't sharing it."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "Identity", funnel: "TOFU", text: t}));
+
+// --- Verbal hooks: Curiosity / Open Loop (MOFU)
+[
+  "The thing I found out last week that I haven't been able to stop thinking about.",
+  "There's a reason [X] never works the second time. Nobody talks about it.",
+  "I looked into [X] expecting one answer. I got a completely different one.",
+  "Most people who try [X] do fine. The ones who don't have one thing in common.",
+  "The part of [experience] that nobody puts in their recap posts.",
+  "I asked [X people] the same question. Their answers were not what I expected.",
+  "Three things happened this month that changed my mind about something I believed for years.",
+  "The reason [X] suddenly clicked for me after [timeframe] of it not working.",
+  "I did [thing] for [timeframe] and one thing happened that I didn't expect at all.",
+  "There's a pattern I've noticed in everyone who [result]. It's not what most people think.",
+  "I compared [X] and [Y] for [timeframe]. The difference was not close.",
+  "The thing about [topic] that took me way too long to understand.",
+  "Before I show you [result], I need to explain what I got wrong first.",
+  "The question I kept asking about [X] that finally led me to [result].",
+  "Something I noticed after [doing X consistently] that I wish someone had told me going in.",
+  "I have a theory about why [X] and I want to see if you track with it.",
+  "I changed one thing and everything else shifted. Here's what it was.",
+  "The pattern I keep seeing in people who are great at [thing] that nobody ever names.",
+  "I'm going to explain [complex thing] in a way that will stick.",
+  "There's a moment that happens right before things get better. I want to describe it."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "Curiosity", funnel: "MOFU", text: t}));
+
+// --- Verbal hooks: Transformation (BOFU)
+[
+  "I don't look like someone who struggled with [X]. That's the whole point.",
+  "The turning point wasn't dramatic. It was one small decision I almost didn't make.",
+  "Two years ago I would have told you [X] wasn't possible for someone like me.",
+  "I'm not going to tell you it was easy. I am going to tell you it was worth it.",
+  "The version of me that started this and the version of me right now have very different definitions of success.",
+  "Somewhere between [start] and [now], I stopped performing progress and started making it.",
+  "The thing that changed wasn't the circumstances. It was what I stopped tolerating.",
+  "I built [result] during the season of my life when I had the least time and energy for it.",
+  "At some point I stopped waiting to feel ready and the results started feeling different.",
+  "The [timeframe] that looked like nothing from the outside was everything behind the scenes.",
+  "I used to need external validation to keep going. I don't anymore. Here's when that shifted.",
+  "The thing I thought was my biggest limitation turned out to be the thing that made the difference.",
+  "I got to [result] by doing less of what everyone says to do and more of what actually works for me.",
+  "The moment I stopped trying to [common approach] and started [different approach] changed everything.",
+  "I'm not where I thought I'd be. I'm somewhere better.",
+  "What growth actually looks like when you're in the middle of it — not the recap.",
+  "I spent a long time trying to be better. Then I started trying to be more honest.",
+  "The version of [my niche/life/goal] I believed in at the beginning was completely wrong. The real version is better.",
+  "I thought the hard part was starting. It wasn't. Here's what the hard part actually is.",
+  "I didn't change overnight. But there was a day where I stopped going backwards."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "Transformation", funnel: "BOFU", text: t}));
+
+// --- Verbal hooks: Controversy (TOFU)
+[
+  "I'm going to say something that's going to make some of you uncomfortable. I'll wait.",
+  "We all agree on [X] and I genuinely don't understand why.",
+  "The take I have about [topic] is probably not what you expect.",
+  "I've been on both sides of this argument and one side is clearly wrong.",
+  "Let me be the person who finally says [thing] out loud.",
+  "The fact that we still celebrate [X] in [year] says something about us.",
+  "I used to be firmly in the [position] camp. I've changed my mind completely. Here's why.",
+  "I'm not saying [common belief] is wrong — I'm saying it's incomplete.",
+  "The [thing] conversation always leaves out the most important part.",
+  "Two things can be true: [X] and also [opposite of what people usually say].",
+  "You can agree with [popular opinion] and still acknowledge that it doesn't tell the whole story.",
+  "I'm tired of [common practice] being positioned as the only way.",
+  "What we call [positive thing] is sometimes just [real thing] dressed up nicely.",
+  "The reason people get defensive about [topic] is exactly why we need to talk about it more.",
+  "I've been thinking about why [X] bothers me so much and I think I finally know.",
+  "The problem isn't [obvious villain]. The problem is [actual thing] and that's harder to say.",
+  "We give a lot of grace to [thing] and almost none to [related thing] and it doesn't make sense.",
+  "Not everything that feels empowering is actually empowering.",
+  "The [industry/topic/trend] has a PR problem — not because the critics are wrong but because defenders won't acknowledge the valid points.",
+  "I'll probably lose followers for this. Here's what I actually think about [topic]."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "Controversy", funnel: "TOFU", text: t}));
+
+// --- Verbal hooks: Pattern Interrupt (TOFU)
+[
+  "Okay but no one talks about the weird part of [experience] and I'm bringing it up.",
+  "I said what I said and I have no follow-up.",
+  "The [X] to [Y] pipeline is real and I'm exhibit A.",
+  "Nobody warned me that getting [good thing] would come with [unexpected side effect].",
+  "I'm not going to do the inspirational version of this. Here's the honest version.",
+  "The timeline on [topic] is wild when you actually write it out.",
+  "I keep seeing [thing] framed as [positive]. It is not [positive].",
+  "Normal people: [normal thing]. Me apparently: [chaotic or unexpected thing].",
+  "The [thing] to [thing] journey is a lot messier than the highlight reel suggests.",
+  "I did [X] for [weird reason] and it accidentally became the best decision I made.",
+  "I have a very specific thing to say about [niche topic] and I need exactly [time] of your attention.",
+  "Plot twist: the version that didn't work was the trial run for the version that did.",
+  "I've been lowkey obsessing over [thing] and I need to tell someone.",
+  "The amount of time I spent trying to fix something that wasn't broken is embarrassing.",
+  "Genuinely didn't expect to have opinions about [topic] and yet here we are.",
+  "The number of times I've been told [X isn't realistic] and done it anyway is kind of funny now.",
+  "I keep waiting for someone else to say this and they're not, so.",
+  "This might be niche but if you've ever [very specific situation], you know exactly what I mean.",
+  "I made a decision that made absolutely no sense on paper and complete sense in my gut.",
+  "I'm not telling you to do what I did. I'm telling you what happened when I did it."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "Pattern Interrupt", funnel: "TOFU", text: t}));
+
+// --- Verbal hooks: Soft Vulnerability (TOFU)
+[
+  "I've been sitting with something for a while and today feels like the day to say it.",
+  "I'm not going to pretend I had this figured out when I started. I absolutely did not.",
+  "There's something I've been avoiding talking about because I wasn't ready. I think I'm ready.",
+  "The parts I don't post about are the parts that made the parts I do post about possible.",
+  "I'm still working through this, so take what's helpful and leave what isn't.",
+  "Something small happened this week that I'm still thinking about.",
+  "I've been learning how to want things without apologizing for it.",
+  "The honest version of [my journey/achievement] includes a lot of moments I'm not proud of.",
+  "I'm in a chapter that doesn't have a clean ending yet. I'm sharing it anyway.",
+  "I almost talked myself out of [X] so many times it's embarrassing to count.",
+  "Some days I feel certain about this. Other days I really don't. Today I want to talk about why.",
+  "I'm not as far along as I look from the outside. I think that matters to say.",
+  "There's a version of me that got really quiet and small for a while. This is me after that.",
+  "I'm learning that progress doesn't always feel like progress when you're in it.",
+  "The thing I needed to hear during [hard season] that nobody said.",
+  "I'm at the part of [thing] where I have to trust the process even though I can't see the outcome.",
+  "I've been unlearning [belief] for a while now and it's messier than the before-and-after version.",
+  "I want to talk about [topic] without performing my feelings about it. Here's my actual take.",
+  "This is me deciding to stop waiting until it's polished to share it.",
+  "The moment I stopped needing [X] to feel valid is the moment [X] got easier."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "Soft Vulnerability", funnel: "TOFU", text: t}));
+
+// --- BOFU specific hooks
+[
+  "If you're still [X], this is why.",
+  "Waiting for [X] is costing you [Y].",
+  "My best clients pay in full — here's the pattern.",
+  "My best clients don't sit on the fence. This is what happens when you hop off.",
+  "What actually changed wasn't [X] — it was [Y].",
+  "This is what happens when someone stops [behavior].",
+  "Here's what finally made it click for [client name].",
+  "This is for women who are ready to [decision].",
+  "This isn't for people who want [easy thing].",
+  "The women who get results decide [decision].",
+  "If you're worried about [objection], here's the truth.",
+  "This doesn't require [X] — it requires [Y].",
+  "You don't need [X] before starting.",
+  "If you're waiting for [X], you'll keep waiting.",
+  "The fear you feel is actually [real thing].",
+  "What another year of [staying stuck] does to your confidence.",
+  "Why waiting for 'the right time' keeps you exactly where you are.",
+  "What sustainable [outcome] actually feels like — spoiler: not extreme.",
+  "This is what consistency actually looks like inside my [program].",
+  "What changes in the first 30 days vs 90 days.",
+  "This is NOT for women who want a perfect plan they'll quit in 2 weeks.",
+  "If you're looking for [extreme version] — I'm not your coach.",
+  "This is for women who are done starting over every Monday.",
+  "If you've tried everything, this is what you haven't tried.",
+  "I don't [thing common in niche]. I [different approach].",
+  "I won't help you [unhealthy behavior] into results.",
+  "If your plan only works when life is calm, it's a bad plan.",
+  "If you think you're 'too inconsistent' for coaching — read this.",
+  "Why motivation isn't required in my program.",
+  "Why this client succeeded after failing for years.",
+  "What actually changed for this client (hint: not discipline).",
+  "This client didn't try harder — we changed the structure.",
+  "I have spots open for women ready for [transformation].",
+  "If this sounds like you, DM '[KEYWORD]'.",
+  "This is exactly what I help women fix.",
+  "Why I don't coach extremes for high-achieving women.",
+  "What most [niche] advice gets wrong for [specific avatar].",
+  "The difference between discipline and structure."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "BOFU Specific", funnel: "BOFU", text: t}));
+
+// --- MOFU specific (process / framework / differentiation)
+[
+  "Most people approach [X] like [Y]. I do it like [Z].",
+  "I don't focus on [X]. I focus on [Y].",
+  "This is why I don't use [X] in my work anymore.",
+  "You won't hear me tell clients to [X]. Here's why.",
+  "The industry says [X]. That's exactly where it goes wrong.",
+  "If you've tried [X] and it didn't work, it's not because [Y]. It's because [Z].",
+  "This fails when [X]. It works when [Y].",
+  "The reason [X] hasn't worked for you is [Y].",
+  "You didn't fail at [X]. You were missing [Y].",
+  "It's not that [X] doesn't work — it's that it was used at the wrong time.",
+  "This is the framework I use to help [outcome].",
+  "I look at [X] through three things: [A], [B], and [C].",
+  "Here's how I break [problem] down for my clients.",
+  "This is the difference between [A] and [B].",
+  "There's a reason I structure my process this way.",
+  "Here's what I look for when [scenario].",
+  "This is how I know when someone is ready for [next step].",
+  "I changed how I approach [X] after realizing [Y].",
+  "What most people don't see behind the scenes of [outcome].",
+  "This is why I adjusted [thing] for this client.",
+  "Here's what actually needs to happen before [X] works.",
+  "Most people skip [step], and that's why [X] keeps failing.",
+  "This is the order things have to happen — [A] before [B].",
+  "What I focus on first when someone [problem].",
+  "If you try to [advanced thing] before [foundation], you'll stay stuck.",
+  "Why fat loss / sales / [outcome] stalls after [common cause].",
+  "What I look at first when a client feels stuck.",
+  "The order I address things (and why)."
+].forEach(t => HOOKS.push({type: "verbal", purpose: "MOFU Process", funnel: "MOFU", text: t}));
+
+// --- Visual / subliminal hooks (Julia Broome Hook Bank)
+[
+  {text: "Okay fineee, stop begging, I'll tell you my secret to ___", visual: "Start your video off holding food"},
+  {text: "You better not let them catch you NOT knowing this but ___", visual: "Talk into old iPhone headphones"},
+  {text: "I swearrr I should get paid for what I'm about to tell you", visual: "Use lip liner / lip gloss / something unrelated to topic"},
+  {text: "I'm just gonna say what everyone else is gatekeeping from you but ___", visual: "Sit on floor of bedroom"},
+  {text: "I say this with the most disrespect possible", visual: "Downward angle driving in car"},
+  {text: "I'm really not in the mood to gatekeep", visual: ""},
+  {text: "If this offends you, it was meant for you, but ___", visual: "Talk while walking"},
+  {text: "Respectfully but also disrespectfully ___", visual: "Do something while looking away from the camera"},
+  {text: "Brace yourself because this is probably a little TOO honest", visual: "Talking while dripping skincare or doing makeup casually"},
+  {text: "This is me calling you out in real time but ___", visual: "Start your video horizontally"},
+  {text: "Future you is about to thank past me for this", visual: "Stir an iced drink"},
+  {text: "I was dumb so you don't have to be", visual: "Act like you just sat down at the table and open your laptop"},
+  {text: "You're about to have NO excuse not to make this mistake", visual: "Talk while applying a 'shock factor' (lip stain etc.)"},
+  {text: "Bad news for me but good news for you ___", visual: "Chatty greenscreen"},
+  {text: "No one is coming to save you so let me at least try ___", visual: "Truth bomb hook"},
+  {text: "This is a really hard truth but ___", visual: "Truth bomb hook"},
+  {text: "Brace yourself because this might be a little uncomfy to hear but ___", visual: "Truth bomb hook"},
+  {text: "You say you want ___ but your actions tell me you want ___", visual: "Truth bomb hook"},
+  {text: "This might sting a little to hear but it's the truth...", visual: "Truth bomb hook"},
+  {text: "If what I'm about to say makes you uncomfortable you probably needed to hear it", visual: "Truth bomb hook"},
+  {text: "You don't NEED ___, what you really need is ___", visual: "Truth bomb hook"},
+  {text: "Let's stop lying to ourselves and telling ourselves ___", visual: "Truth bomb hook"},
+  {text: "Apologies in advance for being harsh but ___", visual: "Truth bomb hook"},
+  {text: "But what they don't tell you is ___", visual: "Truth bomb hook"},
+  {text: "And the craziest part is ___", visual: "Truth bomb hook"},
+  {text: "And the scariest part is that ___", visual: "Truth bomb hook"},
+  {text: "Since we're already here, we might as well talk about the fact that ___", visual: "Truth bomb hook"},
+  {text: "And somewhere along the way, I realized ___", visual: "Mid-sentence hook"},
+  {text: "While we're on the subject ___", visual: "Mid-sentence hook"},
+  {text: "This isn't easy to say but ___", visual: "Vulnerability hook"},
+  {text: "I'm lowkey embarrassed to admit this but ___", visual: "Vulnerability hook"},
+  {text: "This is probably going to make me sound weak but ___", visual: "Vulnerability hook"},
+  {text: "This is a part of my story I don't usually share but ___", visual: "Vulnerability hook"},
+  {text: "I don't know why I'm exposing myself like this but ___", visual: "Vulnerability hook"},
+  {text: "Not sure if this is TMI but ___", visual: "Vulnerability hook"},
+  {text: "I tried to convince myself NOT to post this but ___", visual: "Vulnerability hook"},
+  {text: "Put a finger down if ___", visual: "Interactive hook"},
+  {text: "You can flat out tell me that I'm wrong but ___", visual: "Interactive hook"},
+  {text: "Tell me you're ___ without telling me you're ___", visual: "Interactive hook"},
+  {text: "If you had to rate this on a scale from 1 to 10, what would you rate this ___", visual: "Interactive hook"},
+  {text: "Close your eyes and imagine you ___", visual: "Interactive hook"},
+  {text: "I don't make the rules but ___", visual: "Interactive hook"},
+  {text: "Never have I ever ___", visual: "Interactive hook"},
+  {text: "I can't be the only one who does this but ___", visual: "Reverse psychology"},
+  {text: "Do NOT look at my nails while I tell you this but ___", visual: "Reverse psychology"},
+  {text: "Don't judge my ___ but I just had to tell you ___", visual: "Reverse psychology"},
+  {text: "Try not to get distracted by ___ but ___", visual: "Reverse psychology"},
+  {text: "Whatever you do, just don't ___", visual: "Reverse psychology"},
+  {text: "I'm just going to say what everyone's thinking ___", visual: "Controversial hook"},
+  {text: "I can't be the only one who got the ick from ___", visual: "Controversial hook"},
+  {text: "You might hate me for saying this but ___", visual: "Controversial hook"},
+  {text: "I'm going to hold your hand when I say this to you but ___", visual: "Controversial hook"},
+  {text: "This may come off a little delulu but ___", visual: "Controversial hook"},
+  {text: "I'm running so late but I had to share ___", visual: "Urgency hook"},
+  {text: "Explaining ___ to you in less than 30 seconds", visual: "Urgency hook"},
+  {text: "Here's exactly how I ___ in less than 24 hours", visual: "Urgency hook"},
+  {text: "This is the one & only time I'm going to say this but ___", visual: "Urgency hook"},
+  {text: "Not to be dramatic but you have less than [X] to [Y]", visual: "Urgency hook"}
+].forEach(o => {
+  const v = o.visual || "";
+  let purpose = "Subliminal";
+  if (v.includes("Truth bomb")) purpose = "Truth Bomb";
+  else if (v.includes("Vulnerability")) purpose = "Vulnerability";
+  else if (v.includes("Interactive")) purpose = "Interactive";
+  else if (v.includes("Reverse")) purpose = "Reverse Psychology";
+  else if (v.includes("Controversial")) purpose = "Controversial";
+  else if (v.includes("Urgency")) purpose = "Urgency";
+  else if (v.includes("Mid-sentence")) purpose = "Mid-sentence";
+  HOOKS.push({type: "visual", purpose: purpose, funnel: "TOFU", text: o.text, visual: o.visual});
+});
+
+// --- Visual delivery tactics (no text, format ideas)
+[
+  {text: "Film from a downwards angle with your face half cut off", funnel: "TOFU"},
+  {text: "Film half talking to camera, half doing your makeup", funnel: "TOFU"},
+  {text: "VLOG-style lipgloss tactic — apply gloss while talking", funnel: "TOFU"},
+  {text: "Create a video in your CAR & rant", funnel: "TOFU"},
+  {text: "Use the SHOCK FACTOR — try a new product/trend mid-talk", funnel: "TOFU"},
+  {text: "Tilt your phone HORIZONTAL while still posting vertically", funnel: "TOFU"},
+  {text: "Use ASMR-coded tactics: shake jewelry, wash brushes, whisper", funnel: "TOFU"},
+  {text: "Hold a drink in the corner of your video", funnel: "MOFU"},
+  {text: "Do a SILENT product review or skincare routine", funnel: "TOFU"},
+  {text: "Use the DRIP tactic — drip product onto your face mid-talk", funnel: "TOFU"},
+  {text: "Use FRAMING FINGERS to signal a beauty/skincare topic", funnel: "TOFU"},
+  {text: "Show shopping bag/box right away in an unboxing", funnel: "MOFU"},
+  {text: "Act like you JUST set your phone down for an outfit video", funnel: "TOFU"},
+  {text: "Show the receipt in your hands before doing a haul", funnel: "MOFU"},
+  {text: "Use the HALF BAKED tactic — outfit half on, half off", funnel: "TOFU"},
+  {text: "Show your luggage in the first frame for a PACK WITH ME", funnel: "MOFU"},
+  {text: "Start the video IN YOUR CLOSET", funnel: "TOFU"},
+  {text: "Start with the BACK of your outfit", funnel: "TOFU"},
+  {text: "Educate while holding a drink (lip-gloss tactic)", funnel: "MOFU"},
+  {text: "Show ALL your produce on camera and do a grocery haul", funnel: "MOFU"},
+  {text: "START with the END of the video — show the result first", funnel: "MOFU"},
+  {text: "Put on HEADPHONES at the start of a 'what I eat in a day'", funnel: "TOFU"},
+  {text: "Start your video at a grocery store or workout class", funnel: "MOFU"},
+  {text: "SHOCK Factor — share something that would shock immediately", funnel: "TOFU"},
+  {text: "Play a GAME with your audience", funnel: "TOFU"},
+  {text: "Show the food immediately in the first frame", funnel: "MOFU"},
+  {text: "Share your 'most viral' video stat with text on screen", funnel: "MOFU"},
+  {text: "Start your video with a BITE", funnel: "TOFU"},
+  {text: "Create an ASMR-style video", funnel: "TOFU"},
+  {text: "Start your video in the car after picking up an order", funnel: "TOFU"},
+  {text: "Use the 'mini mic' to signal you're about to educate", funnel: "MOFU"},
+  {text: "Greenscreen in front of a list typed in notes", funnel: "MOFU"},
+  {text: "Use the 'pat and chat' method", funnel: "MOFU"}
+].forEach(o => HOOKS.push({type: "visual", purpose: "Format Tactic", funnel: o.funnel, text: o.text}));
+
+/* =========================================================================
+   DEFAULT BRAND PILLARS (starter set — fully editable)
+   ========================================================================= */
+const DEFAULT_PILLARS = [
+  { name: "Pillar 1", definition: "", beliefs: [] },
+  { name: "Pillar 2", definition: "", beliefs: [] },
+  { name: "Pillar 3", definition: "", beliefs: [] },
+  { name: "Pillar 4", definition: "", beliefs: [] }
+];
+
+/* =========================================================================
+   WEEK SCHEDULE (Mon–Sun cadence: 3 TOFU + 3 MOFU + 2 BOFU)
+   ========================================================================= */
+const WEEK_SCHEDULE = [
+  {day: "Monday",    funnel: "TOFU"},
+  {day: "Monday",    funnel: "MOFU"},
+  {day: "Tuesday",   funnel: "BOFU"},
+  {day: "Wednesday", funnel: "TOFU"},
+  {day: "Thursday",  funnel: "MOFU"},
+  {day: "Friday",    funnel: "BOFU"},
+  {day: "Saturday",  funnel: "TOFU"},
+  {day: "Sunday",    funnel: "MOFU"}
+];
+
+/* =========================================================================
+   STATE + STORAGE
+   ========================================================================= */
+const LS_KEY = "dd_dashboard_v1";
+let STATE = {
+  profile: {
+    name: "",
+    handle: "",
+    niche: { who: "", achieve: "", problem: "", outcome: "", goto: "", why: "" },
+    avatar: { frustration: "", conflict: "", coping: "", payoff: "", current: "" },
+    message: { think: "", actual: "", cost: "", works: "", core: "", villain: "", stories: "" },
+    voice: { tone: "", vibe: "", love: "", avoid: "", openers: "", sample: "" },
+    offer: { name: "", price: "", forWhom: "", includes: "", wins: "", promo: "", cta: "" }
+  },
+  pillars: JSON.parse(JSON.stringify(DEFAULT_PILLARS)),
+  weeks: {},   // keyed by ISO Monday date
+  events: [],  // launches & events for month view
+  profiles: {}, // saved coach profiles
+  mode: "tailored",
+  currentWeekKey: "",
+  currentMonthKey: "",
+  ai: { provider: "none", key: "", model: "" }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      STATE = Object.assign(STATE, parsed);
+      if (!STATE.pillars || !Array.isArray(STATE.pillars) || STATE.pillars.length === 0) {
+        STATE.pillars = JSON.parse(JSON.stringify(DEFAULT_PILLARS));
+      }
+      // migrate old niche schema (4P) → new niche schema
+      if (STATE.profile && STATE.profile.niche) {
+        const n = STATE.profile.niche;
+        if (n.proof !== undefined && n.why === undefined) n.why = n.proof;
+        if (n.achieve === undefined) n.achieve = "";
+        if (n.goto === undefined) n.goto = "";
+        delete n.stage;
+        delete n.proof;
+      }
+      // migrate brand voice (new field)
+      if (STATE.profile && !STATE.profile.voice) {
+        STATE.profile.voice = { tone: "", vibe: "", love: "", avoid: "", openers: "", sample: "" };
+      }
+      // migrate core offer (new field)
+      if (STATE.profile && !STATE.profile.offer) {
+        STATE.profile.offer = { name: "", price: "", forWhom: "", includes: "", wins: "", promo: "", cta: "" };
+      }
+      // migrate old DDM-default pillars to fresh blanks if user never edited them
+      if (STATE.pillars && STATE.pillars[0] && STATE.pillars[0].name === "Identity & Leadership"
+          && STATE.pillars.length === 5
+          && STATE.pillars[0].definition && STATE.pillars[0].definition.startsWith("Who you are determines")) {
+        STATE.pillars = JSON.parse(JSON.stringify(DEFAULT_PILLARS));
+      }
+      // events store
+      if (!Array.isArray(STATE.events)) STATE.events = [];
+      // current month for month view
+      if (!STATE.currentMonthKey) STATE.currentMonthKey = monthKey(new Date());
+      // AI settings
+      if (!STATE.ai) STATE.ai = { provider: "none", key: "", model: "" };
+    }
+  } catch(e) { console.error("loadState error", e); }
+  if (!STATE.currentWeekKey) STATE.currentWeekKey = mondayKey(new Date());
+}
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(STATE)); }
+  catch(e) { console.error("saveState error", e); }
+}
+
+/* =========================================================================
+   DATE UTILS
+   ========================================================================= */
+function mondayKey(date) {
+  const d = new Date(date);
+  const day = d.getDay();
+  const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+  const monday = new Date(d.setDate(diff));
+  return monday.toISOString().slice(0,10);
+}
+function dateForSlot(monIso, idx) {
+  const d = new Date(monIso + "T00:00:00");
+  // map slot idx -> day offset (Mon=0,Tue=1,...Sun=6)
+  const dayOffsets = [0,0,1,2,3,4,5,6];  // 8 slots: Mon, Mon, Tue, Wed, Thu, Fri, Sat, Sun
+  d.setDate(d.getDate() + dayOffsets[idx]);
+  return d;
+}
+function fmtDate(d) {
+  return d.toLocaleDateString(undefined, {month: "short", day: "numeric"});
+}
+function fmtRange(monIso) {
+  const mon = new Date(monIso + "T00:00:00");
+  const sun = new Date(mon);
+  sun.setDate(sun.getDate() + 6);
+  return fmtDate(mon) + " — " + fmtDate(sun) + ", " + sun.getFullYear();
+}
+function monthKey(date) {
+  const d = new Date(date);
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2, "0");
+}
+function monthTitle(mkey) {
+  const [y, m] = mkey.split("-").map(Number);
+  const d = new Date(y, m-1, 1);
+  return d.toLocaleDateString(undefined, {month: "long", year: "numeric"});
+}
+function isoDate(d) {
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+function uid() { return "e_" + Math.random().toString(36).slice(2, 9); }
+
+/* =========================================================================
+   TABS
+   ========================================================================= */
+document.querySelectorAll("nav.sidebar a.tab").forEach(a => {
+  a.addEventListener("click", () => {
+    const target = a.dataset.target;
+    document.querySelectorAll("nav.sidebar a.tab").forEach(t => t.classList.remove("active"));
+    a.classList.add("active");
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(target).classList.add("active");
+    if (target === "page-week") renderWeek();
+    if (target === "page-month") renderMonth();
+    if (target === "page-profile") renderProfile();
+    if (target === "page-pillars") renderPillars();
+    if (target === "page-hooks") renderHooks();
+    if (target === "page-settings") renderSettings();
+  });
+});
+
+/* =========================================================================
+   MODE TOGGLE
+   ========================================================================= */
+document.querySelectorAll("#mode-toggle button").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#mode-toggle button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    STATE.mode = b.dataset.mode;
+    saveState();
+    toast("Mode: " + (STATE.mode === "tailored" ? "Tailored (AI-filled)" : "Raw hooks"));
+  });
+});
+
+/* =========================================================================
+   PROFILE PAGE
+   ========================================================================= */
+const PROFILE_FIELDS = [
+  ["p-name", ["profile","name"]],
+  ["p-handle", ["profile","handle"]],
+  ["p-niche-who", ["profile","niche","who"]],
+  ["p-niche-achieve", ["profile","niche","achieve"]],
+  ["p-niche-problem", ["profile","niche","problem"]],
+  ["p-niche-outcome", ["profile","niche","outcome"]],
+  ["p-niche-goto", ["profile","niche","goto"]],
+  ["p-niche-why", ["profile","niche","why"]],
+  ["p-av-frustration", ["profile","avatar","frustration"]],
+  ["p-av-conflict", ["profile","avatar","conflict"]],
+  ["p-av-coping", ["profile","avatar","coping"]],
+  ["p-av-payoff", ["profile","avatar","payoff"]],
+  ["p-av-current", ["profile","avatar","current"]],
+  ["p-msg-think", ["profile","message","think"]],
+  ["p-msg-actual", ["profile","message","actual"]],
+  ["p-msg-cost", ["profile","message","cost"]],
+  ["p-msg-works", ["profile","message","works"]],
+  ["p-msg-core", ["profile","message","core"]],
+  ["p-msg-villain", ["profile","message","villain"]],
+  ["p-msg-stories", ["profile","message","stories"]],
+  ["p-voice-tone", ["profile","voice","tone"]],
+  ["p-voice-vibe", ["profile","voice","vibe"]],
+  ["p-voice-love", ["profile","voice","love"]],
+  ["p-voice-avoid", ["profile","voice","avoid"]],
+  ["p-voice-openers", ["profile","voice","openers"]],
+  ["p-voice-sample", ["profile","voice","sample"]],
+  ["p-offer-name", ["profile","offer","name"]],
+  ["p-offer-price", ["profile","offer","price"]],
+  ["p-offer-for", ["profile","offer","forWhom"]],
+  ["p-offer-includes", ["profile","offer","includes"]],
+  ["p-offer-wins", ["profile","offer","wins"]],
+  ["p-offer-promo", ["profile","offer","promo"]],
+  ["p-offer-cta", ["profile","offer","cta"]]
+];
+function getPath(state, path) {
+  return path.reduce((o,k)=>o && o[k], state);
+}
+function setPath(state, path, value) {
+  const last = path[path.length-1];
+  const parent = path.slice(0,-1).reduce((o,k)=>o[k], state);
+  parent[last] = value;
+}
+function renderProfile() {
+  PROFILE_FIELDS.forEach(([id, path]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = getPath(STATE, path) || "";
+  });
+  updateNicheStatement();
+  updateAvatarStatement();
+}
+PROFILE_FIELDS.forEach(([id, path]) => {
+  document.addEventListener("input", e => {
+    if (e.target && e.target.id === id) {
+      setPath(STATE, path, e.target.value);
+      saveState();
+      updateNicheStatement();
+      updateAvatarStatement();
+    }
+  });
+});
+function updateNicheStatement() {
+  const n = STATE.profile.niche;
+  const el = document.getElementById("p-niche-statement");
+  if (!el) return;
+  const who = n.who || "[WHO]";
+  const achieve = n.achieve || "[ACHIEVE OUTCOME]";
+  const problem = n.problem || "[PROBLEM]";
+  const goto_ = n.goto || "[GO-TO]";
+  el.textContent = `I help ${who} ${achieve}. I solve ${problem} and I'm the go-to for ${goto_}.`;
+}
+function updateAvatarStatement() {
+  const a = STATE.profile.avatar;
+  const el = document.getElementById("p-avatar-statement");
+  if (!el) return;
+  const c = a.current || "[currently doing/feeling]";
+  const f = a.frustration || "[frustrated about]";
+  const co = a.conflict || "[wanting but feeling bad about]";
+  el.textContent = `I am speaking to the woman who is ${f}, feels ${co}, and is currently ${c}.`;
+}
+document.getElementById("btn-reset-profile").addEventListener("click", () => {
+  if (!confirm("Reset profile fields to blank?")) return;
+  STATE.profile = {
+    name: "", handle: "",
+    niche: { who: "", achieve: "", problem: "", outcome: "", goto: "", why: "" },
+    avatar: { frustration: "", conflict: "", coping: "", payoff: "", current: "" },
+    message: { think: "", actual: "", cost: "", works: "", core: "", villain: "", stories: "" },
+    voice: { tone: "", vibe: "", love: "", avoid: "", openers: "", sample: "" },
+    offer: { name: "", price: "", forWhom: "", includes: "", wins: "", promo: "", cta: "" }
+  };
+  saveState();
+  renderProfile();
+  toast("Profile reset");
+});
+document.getElementById("btn-save-profile-as").addEventListener("click", () => {
+  const name = prompt("Save this profile as:", STATE.profile.name || "New coach profile");
+  if (!name) return;
+  STATE.profiles[name] = JSON.parse(JSON.stringify(STATE.profile));
+  saveState();
+  toast("Saved profile: " + name);
+});
+document.getElementById("btn-load-profile").addEventListener("click", () => {
+  const names = Object.keys(STATE.profiles);
+  if (names.length === 0) { toast("No saved profiles yet"); return; }
+  const pick = prompt("Load which profile?\n\n" + names.map((n,i) => `${i+1}. ${n}`).join("\n") + "\n\nEnter the name:", names[0]);
+  if (!pick || !STATE.profiles[pick]) return;
+  STATE.profile = JSON.parse(JSON.stringify(STATE.profiles[pick]));
+  saveState();
+  renderProfile();
+  toast("Loaded: " + pick);
+});
+document.getElementById("btn-export-profile").addEventListener("click", () => {
+  downloadJson(STATE.profile, "coach-profile.json");
+});
+document.getElementById("btn-import-profile").addEventListener("click", () => {
+  uploadJson(data => {
+    STATE.profile = data;
+    saveState();
+    renderProfile();
+    toast("Profile imported");
+  });
+});
+
+/* =========================================================================
+   PILLARS PAGE
+   ========================================================================= */
+function renderPillars() {
+  const root = document.getElementById("pillar-list");
+  root.innerHTML = "";
+  STATE.pillars.forEach((p, i) => {
+    const card = document.createElement("div");
+    card.className = "pillar-card";
+    card.innerHTML = `
+      <div class="pillar-head">
+        <input class="pillar-name" data-i="${i}" value="${escapeHtml(p.name)}" style="font-weight:700; font-size:15px; border:none; padding:4px 0; max-width:60%;" />
+        <button class="ghost tiny btn-del-pillar" data-i="${i}">Remove</button>
+      </div>
+      <div class="field">
+        <label>Pillar definition</label>
+        <textarea class="pillar-def" data-i="${i}" rows="2">${escapeHtml(p.definition)}</textarea>
+      </div>
+      <div class="field">
+        <label>3 beliefs you hold inside this pillar <span class="hint">(one per line)</span></label>
+        <textarea class="pillar-beliefs" data-i="${i}" rows="3">${escapeHtml((p.beliefs||[]).join("\n"))}</textarea>
+      </div>
+    `;
+    root.appendChild(card);
+  });
+  root.querySelectorAll(".pillar-name").forEach(el => el.addEventListener("input", e => {
+    STATE.pillars[+e.target.dataset.i].name = e.target.value;
+    saveState();
+  }));
+  root.querySelectorAll(".pillar-def").forEach(el => el.addEventListener("input", e => {
+    STATE.pillars[+e.target.dataset.i].definition = e.target.value;
+    saveState();
+  }));
+  root.querySelectorAll(".pillar-beliefs").forEach(el => el.addEventListener("input", e => {
+    STATE.pillars[+e.target.dataset.i].beliefs = e.target.value.split("\n").filter(s=>s.trim());
+    saveState();
+  }));
+  root.querySelectorAll(".btn-del-pillar").forEach(el => el.addEventListener("click", e => {
+    const i = +e.target.dataset.i;
+    if (!confirm(`Remove pillar "${STATE.pillars[i].name}"?`)) return;
+    STATE.pillars.splice(i,1);
+    saveState();
+    renderPillars();
+  }));
+}
+document.getElementById("btn-add-pillar").addEventListener("click", () => {
+  STATE.pillars.push({name: "New pillar", definition: "", beliefs: []});
+  saveState();
+  renderPillars();
+});
+document.getElementById("btn-reset-pillars").addEventListener("click", () => {
+  if (!confirm("Reset pillars to the starter set? This will overwrite any edits.")) return;
+  STATE.pillars = JSON.parse(JSON.stringify(DEFAULT_PILLARS));
+  saveState();
+  renderPillars();
+});
+
+/* =========================================================================
+   HOOK BANK PAGE
+   ========================================================================= */
+function populatePurposeFilter() {
+  const sel = document.getElementById("hook-filter-purpose");
+  if (!sel) return;
+  const purposes = [...new Set(HOOKS.map(h=>h.purpose))].sort();
+  sel.innerHTML = '<option value="">All purposes</option>' + purposes.map(p => `<option value="${escapeAttr(p)}">${escapeHtml(p)}</option>`).join("");
+}
+function renderHooks() {
+  const search = (document.getElementById("hook-search").value || "").toLowerCase();
+  const type = document.getElementById("hook-filter-type").value;
+  const purpose = document.getElementById("hook-filter-purpose").value;
+  const funnel = document.getElementById("hook-filter-funnel").value;
+  let list = HOOKS.filter(h => {
+    if (type && h.type !== type) return false;
+    if (purpose && h.purpose !== purpose) return false;
+    if (funnel && h.funnel !== funnel) return false;
+    if (search && !h.text.toLowerCase().includes(search)) return false;
+    return true;
+  });
+  document.getElementById("hook-count").textContent = `${list.length} hook${list.length===1?"":"s"}`;
+  const root = document.getElementById("hook-list");
+  if (list.length === 0) {
+    root.innerHTML = '<div class="empty-state"><h3>No hooks match.</h3><div>Try clearing filters.</div></div>';
+    return;
+  }
+  root.innerHTML = list.map((h, idx) => `
+    <div class="hook-row">
+      <div>
+        <div class="hook-text">${escapeHtml(h.text)}</div>
+        ${h.visual ? `<div class="small-text" style="margin-top:4px;">📸 ${escapeHtml(h.visual)}</div>` : ""}
+        <div class="hook-meta">
+          <span class="pill ${h.funnel.toLowerCase()}">${h.funnel}</span>
+          <span class="pill">${escapeHtml(h.purpose)}</span>
+          ${h.type === "visual" ? '<span class="pill" style="background:#fff7ed;color:#c2410c;">visual</span>' : ''}
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="copy-btn" data-copy="${escapeAttr(h.text)}">Copy</button>
+        <button class="copy-btn use-hook" data-text="${escapeAttr(h.text)}">Use →</button>
+      </div>
+    </div>
+  `).join("");
+  root.querySelectorAll(".copy-btn[data-copy]").forEach(b => b.addEventListener("click", () => {
+    navigator.clipboard.writeText(b.dataset.copy);
+    toast("Copied");
+  }));
+  root.querySelectorAll(".use-hook").forEach(b => b.addEventListener("click", () => {
+    openUseHookModal(b.dataset.text);
+  }));
+}
+["hook-search","hook-filter-type","hook-filter-purpose","hook-filter-funnel"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderHooks);
+  document.getElementById(id).addEventListener("change", renderHooks);
+});
+
+function openUseHookModal(text) {
+  // Find available slots in current week
+  const wk = ensureWeek();
+  const opts = WEEK_SCHEDULE.map((s, i) => `<option value="${i}">${s.day} — ${s.funnel} — ${s.format}</option>`).join("");
+  openModal(`
+    <h3>Use this hook</h3>
+    <div class="formula-box">${escapeHtml(text)}</div>
+    <label>Which slot in the current week?</label>
+    <select id="modal-slot-pick">${opts}</select>
+    <div style="margin-top: 12px; display:flex; gap:8px; justify-content: flex-end;">
+      <button class="ghost" onclick="closeModal()">Cancel</button>
+      <button class="primary" id="modal-use-confirm">Drop into slot</button>
+    </div>
+  `);
+  document.getElementById("modal-use-confirm").addEventListener("click", () => {
+    const idx = +document.getElementById("modal-slot-pick").value;
+    wk.slots[idx].hook = text;
+    saveState();
+    closeModal();
+    toast("Added to " + WEEK_SCHEDULE[idx].day);
+    // switch to week page
+    document.querySelector('a.tab[data-target="page-week"]').click();
+  });
+}
+
+/* =========================================================================
+   WEEK PAGE
+   ========================================================================= */
+function ensureWeek() {
+  const key = STATE.currentWeekKey;
+  if (!STATE.weeks[key]) {
+    STATE.weeks[key] = {
+      slots: WEEK_SCHEDULE.map((s, i) => ({
+        day: s.day,
+        funnel: s.funnel,
+        hook: "",
+        idea: "",
+        caption: "",
+        status: "Not started",
+        notes: "",
+        link: ""
+      }))
+    };
+    saveState();
+  }
+  // ensure caption exists on older saved slots
+  STATE.weeks[key].slots.forEach(s => { if (s.caption === undefined) s.caption = ""; });
+  return STATE.weeks[key];
+}
+function renderWeek() {
+  const wk = ensureWeek();
+  document.getElementById("week-range").textContent = fmtRange(STATE.currentWeekKey);
+  // stats
+  const tofu = wk.slots.filter(s => s.funnel==="TOFU" && s.hook).length;
+  const mofu = wk.slots.filter(s => s.funnel==="MOFU" && s.hook).length;
+  const bofu = wk.slots.filter(s => s.funnel==="BOFU" && s.hook).length;
+  const done = wk.slots.filter(s => s.status === "Ready to post" || s.status === "Posted").length;
+  document.getElementById("stat-tofu").textContent = tofu + "/3";
+  document.getElementById("stat-mofu").textContent = mofu + "/3";
+  document.getElementById("stat-bofu").textContent = bofu + "/2";
+  document.getElementById("stat-done").textContent = done + "/8";
+  document.getElementById("week-progress").style.width = (done/8*100) + "%";
+
+  const root = document.getElementById("week-grid");
+  root.innerHTML = wk.slots.map((slot, i) => {
+    const date = dateForSlot(STATE.currentWeekKey, i);
+    return `
+      <div class="day-card" data-i="${i}">
+        <div class="day-head">
+          <div>
+            <span class="day-name">${slot.day}</span>
+            <span class="day-date">${fmtDate(date)}</span>
+          </div>
+          <div class="meta-row">
+            <span class="pill ${slot.funnel.toLowerCase()}">${slot.funnel}</span>
+            <select class="slot-status" data-i="${i}" style="width:auto; padding:3px 6px; font-size:11px;">
+              <option ${slot.status==="Not started"?"selected":""}>Not started</option>
+              <option ${slot.status==="Drafted"?"selected":""}>Drafted</option>
+              <option ${slot.status==="Edited"?"selected":""}>Edited</option>
+              <option ${slot.status==="Ready to post"?"selected":""}>Ready to post</option>
+              <option ${slot.status==="Posted"?"selected":""}>Posted</option>
+            </select>
+          </div>
+        </div>
+        <label>Hook</label>
+        <div class="hook-box ${slot.hook?"":"empty"}" data-edit="hook" data-i="${i}">${slot.hook ? escapeHtml(slot.hook) : "Click to write a hook, or use Generate →"}</div>
+        <label>Idea / angle</label>
+        <div class="idea-box ${slot.idea?"":"empty"}" data-edit="idea" data-i="${i}">${slot.idea ? escapeHtml(slot.idea) : "Click to add the angle, story, or content this hook leads into."}</div>
+        <label>Caption</label>
+        <div class="idea-box ${slot.caption?"":"empty"}" data-edit="caption" data-i="${i}">${slot.caption ? escapeHtml(slot.caption) : "Click to draft the full caption."}</div>
+        <div class="grid-2" style="margin-top: 8px;">
+          <input class="slot-link" data-i="${i}" placeholder="Canva / asset link (optional)" value="${escapeAttr(slot.link||"")}" />
+          <input class="slot-notes" data-i="${i}" placeholder="Notes (optional)" value="${escapeAttr(slot.notes||"")}" />
+        </div>
+        <div class="day-actions">
+          <button class="purple tiny" data-action="generate-hook" data-i="${i}">✨ Generate hook</button>
+          <button class="tiny" data-action="generate-idea" data-i="${i}">✿ Generate idea</button>
+          <button class="tiny" data-action="generate-caption" data-i="${i}">✎ Generate caption</button>
+          <button class="tiny" data-action="pick-hook" data-i="${i}">📖 Pick from bank</button>
+          <button class="ghost tiny" data-action="clear-slot" data-i="${i}">Clear</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Bind editing
+  root.querySelectorAll("[data-edit]").forEach(el => {
+    el.addEventListener("click", () => makeBoxEditable(el));
+  });
+  root.querySelectorAll(".slot-status").forEach(el => el.addEventListener("change", e => {
+    wk.slots[+e.target.dataset.i].status = e.target.value;
+    saveState();
+    renderWeek();
+  }));
+  root.querySelectorAll(".slot-link").forEach(el => el.addEventListener("input", e => {
+    wk.slots[+e.target.dataset.i].link = e.target.value;
+    saveState();
+  }));
+  root.querySelectorAll(".slot-notes").forEach(el => el.addEventListener("input", e => {
+    wk.slots[+e.target.dataset.i].notes = e.target.value;
+    saveState();
+  }));
+  root.querySelectorAll("button[data-action]").forEach(el => el.addEventListener("click", e => {
+    const action = e.currentTarget.dataset.action;
+    const i = +e.currentTarget.dataset.i;
+    if (action === "generate-hook") generateHook(i);
+    if (action === "generate-idea") generateIdea(i);
+    if (action === "generate-caption") generateCaption(i);
+    if (action === "pick-hook") openPickHookModal(i);
+    if (action === "clear-slot") clearSlot(i);
+  }));
+}
+function makeBoxEditable(el) {
+  const i = +el.dataset.i;
+  const field = el.dataset.edit;
+  const wk = STATE.weeks[STATE.currentWeekKey];
+  const current = wk.slots[i][field] || "";
+  const ta = document.createElement("textarea");
+  ta.value = current;
+  ta.rows = 3;
+  ta.style.width = "100%";
+  el.replaceWith(ta);
+  ta.focus();
+  ta.addEventListener("blur", () => {
+    wk.slots[i][field] = ta.value;
+    saveState();
+    renderWeek();
+  });
+}
+function clearSlot(i) {
+  const wk = STATE.weeks[STATE.currentWeekKey];
+  wk.slots[i].hook = "";
+  wk.slots[i].idea = "";
+  wk.slots[i].caption = "";
+  wk.slots[i].notes = "";
+  wk.slots[i].link = "";
+  wk.slots[i].status = "Not started";
+  saveState();
+  renderWeek();
+}
+
+document.getElementById("btn-week-prev").addEventListener("click", () => {
+  const d = new Date(STATE.currentWeekKey + "T00:00:00");
+  d.setDate(d.getDate() - 7);
+  STATE.currentWeekKey = mondayKey(d);
+  saveState();
+  renderWeek();
+});
+document.getElementById("btn-week-next").addEventListener("click", () => {
+  const d = new Date(STATE.currentWeekKey + "T00:00:00");
+  d.setDate(d.getDate() + 7);
+  STATE.currentWeekKey = mondayKey(d);
+  saveState();
+  renderWeek();
+});
+document.getElementById("btn-week-this").addEventListener("click", () => {
+  STATE.currentWeekKey = mondayKey(new Date());
+  saveState();
+  renderWeek();
+});
+document.getElementById("btn-generate-week").addEventListener("click", () => generateWeek());
+
+function openPickHookModal(slotIdx) {
+  const slot = STATE.weeks[STATE.currentWeekKey].slots[slotIdx];
+  const matching = HOOKS.filter(h => h.funnel === slot.funnel);
+  const html = `
+    <h3>Pick a hook for ${slot.day}</h3>
+    <div class="small-text" style="margin-bottom:10px;">${slot.funnel} · ${escapeHtml(slot.format)}</div>
+    <input id="modal-pick-search" placeholder="Search ${slot.funnel} hooks..." style="margin-bottom: 10px;" />
+    <div id="modal-pick-list" style="max-height: 400px; overflow-y: auto;">
+      ${matching.slice(0, 80).map(h => `
+        <div class="hook-row" style="margin-bottom: 6px; cursor: pointer;" data-pick="${escapeAttr(h.text)}">
+          <div>
+            <div class="hook-text">${escapeHtml(h.text)}</div>
+            <div class="hook-meta"><span class="pill">${escapeHtml(h.purpose)}</span></div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+    <div style="margin-top: 12px; display:flex; gap:8px; justify-content: flex-end;">
+      <button class="ghost" onclick="closeModal()">Close</button>
+    </div>
+  `;
+  openModal(html);
+  document.querySelectorAll("[data-pick]").forEach(el => el.addEventListener("click", () => {
+    STATE.weeks[STATE.currentWeekKey].slots[slotIdx].hook = el.dataset.pick;
+    saveState();
+    closeModal();
+    renderWeek();
+    toast("Added");
+  }));
+  document.getElementById("modal-pick-search").addEventListener("input", e => {
+    const q = e.target.value.toLowerCase();
+    const filtered = matching.filter(h => h.text.toLowerCase().includes(q));
+    document.getElementById("modal-pick-list").innerHTML = filtered.slice(0,80).map(h => `
+      <div class="hook-row" style="margin-bottom: 6px; cursor: pointer;" data-pick="${escapeAttr(h.text)}">
+        <div>
+          <div class="hook-text">${escapeHtml(h.text)}</div>
+          <div class="hook-meta"><span class="pill">${escapeHtml(h.purpose)}</span></div>
+        </div>
+      </div>
+    `).join("");
+    document.querySelectorAll("[data-pick]").forEach(el => el.addEventListener("click", () => {
+      STATE.weeks[STATE.currentWeekKey].slots[slotIdx].hook = el.dataset.pick;
+      saveState();
+      closeModal();
+      renderWeek();
+      toast("Added");
+    }));
+  });
+}
+
+/* =========================================================================
+   AI GENERATION (uses window.cowork.askClaude when available)
+   ========================================================================= */
+function profileSummary() {
+  const p = STATE.profile;
+  const parts = [];
+  const n = p.niche || {};
+  if (n.who || n.problem || n.achieve) {
+    parts.push(`NICHE: I help ${n.who || "[who]"} ${n.achieve || "[achieve outcome]"}. I solve ${n.problem || "[problem]"} and I'm known for ${n.outcome || "[outcome]"}. Go-to for: ${n.goto || "[go-to]"}.`);
+  }
+  if (n.why) parts.push(`WHY I LEAD THIS NICHE: ${n.why}`);
+  if (p.avatar.frustration) parts.push(`AVATAR FRUSTRATION: ${p.avatar.frustration}`);
+  if (p.avatar.conflict) parts.push(`AVATAR INTERNAL CONFLICT: ${p.avatar.conflict}`);
+  if (p.avatar.coping) parts.push(`AVATAR COPING BEHAVIOR: ${p.avatar.coping}`);
+  if (p.avatar.payoff) parts.push(`DESIRED EMOTIONAL PAYOFF: ${p.avatar.payoff}`);
+  if (p.avatar.current) parts.push(`AVATAR'S CURRENT LIFE: ${p.avatar.current}`);
+  if (p.message.core) parts.push(`CORE MESSAGE: ${p.message.core}`);
+  if (p.message.think && p.message.actual) parts.push(`MESSAGING ANGLE: They think ${p.message.think}. But what's actually happening is ${p.message.actual}. Cost: ${p.message.cost}. Who they become: ${p.message.works}.`);
+  if (p.message.villain) parts.push(`HOT TAKE / WHAT I STAND AGAINST: ${p.message.villain}`);
+  if (p.message.stories) parts.push(`PERSONAL STORIES: ${p.message.stories}`);
+  if (STATE.pillars && STATE.pillars.length) {
+    const filledPillars = STATE.pillars.filter(pl => pl.name && pl.name !== "Pillar 1" && pl.name !== "Pillar 2" && pl.name !== "Pillar 3" && pl.name !== "Pillar 4" || (pl.definition || (pl.beliefs && pl.beliefs.length)));
+    if (filledPillars.length) {
+      parts.push("BRAND PILLARS (the lenses I express my message through):");
+      filledPillars.forEach(pl => {
+        parts.push(`- ${pl.name}${pl.definition ? ": " + pl.definition : ""}${(pl.beliefs && pl.beliefs.length) ? " | Beliefs: " + pl.beliefs.join("; ") : ""}`);
+      });
+    }
+  }
+  return parts.join("\n");
+}
+
+function voiceBlock() {
+  const v = (STATE.profile && STATE.profile.voice) || {};
+  const lines = [];
+  if (v.tone) lines.push(`Tone: ${v.tone}`);
+  if (v.vibe) lines.push(`Vibe: ${v.vibe}`);
+  if (v.love) lines.push(`Words/phrases I LOVE (use these where they fit naturally): ${v.love}`);
+  if (v.avoid) lines.push(`Words/phrases I AVOID (do NOT use any of these): ${v.avoid}`);
+  if (v.openers) lines.push(`Signature openers: ${v.openers}`);
+  if (v.sample) lines.push(`MY CAPTION EXAMPLES — mirror the rhythm, sentence length, paragraph breaks, emoji usage, and energy of these:\n"""${v.sample}"""`);
+  return lines.length ? lines.join("\n") : "";
+}
+
+function offerBlock() {
+  const o = (STATE.profile && STATE.profile.offer) || {};
+  const filled = ["name","price","forWhom","includes","wins","promo","cta"].some(k => o[k]);
+  if (!filled) return "";
+  const parts = ["MY CORE OFFER (use this in any BOFU caption — name it, reference wins, use the exact CTA):"];
+  if (o.name) parts.push(`- Name: ${o.name}`);
+  if (o.price) parts.push(`- Price: ${o.price}`);
+  if (o.forWhom) parts.push(`- Who it's for: ${o.forWhom}`);
+  if (o.includes) parts.push(`- What's included: ${o.includes}`);
+  if (o.wins) parts.push(`- Recent client wins: ${o.wins}`);
+  if (o.promo) parts.push(`- Current urgency / promo: ${o.promo}`);
+  if (o.cta) parts.push(`- CTA: ${o.cta}`);
+  return parts.join("\n");
+}
+
+async function generateHook(slotIdx) {
+  const wk = ensureWeek();
+  const slot = wk.slots[slotIdx];
+  const profile = profileSummary();
+  const voice = voiceBlock();
+  const offer = offerBlock();
+  if (!profile.trim()) {
+    toast("Fill in your Coach Profile first so the hook is tailored");
+    return;
+  }
+  const sampleHooks = HOOKS.filter(h => h.funnel === slot.funnel && h.type==="verbal").slice(0, 30).map(h => h.text);
+  const stageJob = slot.funnel === "TOFU"
+    ? "VISIBILITY — identity-led, emotion-forward, slightly confrontational. No teaching. No fixing. Just recognition. The reader feels seen or slightly exposed."
+    : slot.funnel === "MOFU"
+      ? "TRUST + AUTHORITY — process, differentiation, framework, behind-the-scenes thinking. Reader thinks 'I trust how she thinks.' Often a reframe or a 'here's what's actually happening' line."
+      : "CONVERSION — proof, decision-forward, objection-confronting, fit-filtering. Reader thinks 'I want her way.' Often names a standard, a result, or who this is/isn't for.";
+  const prompt = `You are writing ONE scroll-stopping Instagram hook in the EXACT voice of a specific coach. This hook goes on top of a ${slot.funnel} post that's part of an ongoing brand build — every post should compound, point at the same world, and ladder toward the same offer.
+
+=== THE COACH (use ALL of this — generic output is failure) ===
+${profile}
+
+=== HER VOICE (mirror this — do not invent your own tone) ===
+${voice || "(no voice profile yet — match the tone of the reference hooks below)"}
+
+${offer ? "=== HER CORE OFFER (TOFU/MOFU posts should hint at this world; BOFU posts pitch it directly) ===\n" + offer + "\n" : ""}
+=== POST DETAILS ===
+Day of week: ${slot.day}
+Funnel stage: ${slot.funnel}
+Stage's job: ${stageJob}
+
+=== TRENDING HOOK FORMATS — these are what's currently working on Instagram. Match the rhythm, don't copy the words ===
+${sampleHooks.slice(0,12).map((h,i) => `${i+1}. ${h}`).join("\n")}
+
+=== INSTRUCTIONS ===
+1. Write ONE hook — a single sentence or short opening, 6–25 words.
+2. The hook MUST be specific to THIS coach's avatar and niche. Reference her avatar's actual frustration, coping behavior, or current life. NO generic "you're not consistent — you're scared" lines that could apply to any coach.
+3. Match her voice exactly — tone, sentence length, signature phrases, energy. If she avoids certain words, do not use them.
+4. No [X] / [Y] / [topic] placeholders. Fill everything in using her niche, avatar, and offer context.
+5. Match the funnel stage's job. TOFU = recognition. MOFU = reframe / process. BOFU = decision / proof / who this is for.
+6. ${slot.funnel === "BOFU" ? "BOFU hooks should pull on the offer's wins, urgency, or who-it's-for filter. Make it feel like a decision moment." : "Write a hook that lives in the same world as her offer — it should attract the same person who'd buy it without pitching."}
+7. Output ONLY the hook. No label. No quotation marks. No explanation.`;
+  toast("Generating hook...");
+  try {
+    const result = await callClaude(prompt);
+    if (result) {
+      slot.hook = result.trim().replace(/^["']+|["']+$/g, "");
+      saveState();
+      renderWeek();
+      toast("Hook generated");
+    }
+  } catch(e) {
+    handleAIError(e);
+  }
+}
+
+async function generateIdea(slotIdx) {
+  const wk = ensureWeek();
+  const slot = wk.slots[slotIdx];
+  if (!slot.hook) {
+    toast("Add a hook first, then generate the idea");
+    return;
+  }
+  const profile = profileSummary();
+  const voice = voiceBlock();
+  const offer = offerBlock();
+  const framework = slot.funnel === "TOFU"
+    ? `Use FRAMEWORK 01 — The Authority Builder:
+  1. HOOK (already written above — restate as the opening beat)
+  2. TRUTH — name what's actually happening, one problem only, no branching
+  3. SHIFT — the one reframe / mindset shift this post lands
+  4. CTA — one action: comment a question, save it, share, or DM (no pitch)`
+    : slot.funnel === "MOFU"
+      ? `Use FRAMEWORK 02 — The Connection Builder OR Process Reveal:
+  1. RELATABLE OPEN or PROBLEM (already in hook — restate as opening)
+  2. STORY or PATTERN — specific details, the moment things clicked, what she's seeing across clients
+  3. LESSON or PROCESS — the transferable insight: what actually has to happen, in what order
+  4. SOFT CTA — invite a conversation. DM keyword > link in bio. Not a pitch yet.`
+      : `Use FRAMEWORK 03 — The Converter:
+  1. PROBLEM (already in hook — restate in their language)
+  2. WHY IT HAPPENS — diagnose the root cause, not the symptom
+  3. SIMPLE FIX — one clear shift, the mechanism that changes things — pull from her core offer's "what's included"
+  4. NEXT STEP — pitch the offer by name + use the EXACT CTA from her core offer (the keyword to comment / DM). Reference urgency or wins if available.`;
+  const prompt = `You are writing the ANGLE / OUTLINE for a 60–90 second talking-head video and matching IG caption. This post is part of a brand build — it should compound with everything else this coach posts and ladder toward her core offer.
+
+=== THE COACH (use ALL of this — generic = failure) ===
+${profile}
+
+=== HER VOICE ===
+${voice || "(no voice profile yet)"}
+
+${offer ? "=== HER CORE OFFER (BOFU posts pitch this directly; TOFU/MOFU live in this world without naming it) ===\n" + offer + "\n" : ""}
+=== POST ===
+Day: ${slot.day}
+Funnel stage: ${slot.funnel}
+Hook (already written): "${slot.hook}"
+
+=== STRUCTURE TO FOLLOW (do not deviate) ===
+${framework}
+
+=== INSTRUCTIONS ===
+1. Output exactly 4 bullets — one per beat in the framework. Label each in CAPS (HOOK, TRUTH, SHIFT, CTA — or the framework's beat names).
+2. Each bullet = 1–3 specific sentences describing what to say at that beat. The actual content / claim / story / shift — not a tutorial.
+3. Reference her real avatar's frustration, coping behavior, or current life. Use specifics, not generic coaching advice.
+4. Match her voice. Avoid words she avoids. Use her signature phrases where they fit.
+5. ${slot.funnel === "BOFU" ? "BOFU: name the offer, reference at least one specific client win or urgency element from the core offer info above, and use the exact CTA keyword." : slot.funnel === "MOFU" ? "MOFU: hint at the world her offer creates without pitching. End with a soft CTA that invites a comment, save, or DM." : "TOFU: stay in recognition mode. Don't teach, don't pitch. End with a comment-bait or save-bait CTA."}
+6. The 4 bullets together should yield a 60–90 second talking head AND a 80–180 word caption. Keep the SHIFT/SIMPLE FIX tight — one point only.
+7. Output ONLY the labeled bullets. No intro, no outro, no notes.`;
+  toast("Generating idea...");
+  try {
+    const result = await callClaude(prompt);
+    if (result) {
+      slot.idea = result.trim();
+      saveState();
+      renderWeek();
+      toast("Idea generated");
+    }
+  } catch(e) {
+    handleAIError(e);
+  }
+}
+
+async function generateCaption(slotIdx) {
+  const wk = ensureWeek();
+  const slot = wk.slots[slotIdx];
+  if (!slot.hook) {
+    toast("Add a hook first, then generate the caption");
+    return;
+  }
+  if (!slot.idea) {
+    toast("Tip: generate or write the idea first — captions match the idea structure", 3500);
+  }
+  const profile = profileSummary();
+  const voice = voiceBlock();
+  const offer = offerBlock();
+  const useStyleA = slot.funnel === "BOFU";
+  const stylePattern = useStyleA
+    ? `STYLE A — HARD CTA / SALES ENERGY (use this for BOFU)
+Pattern (study this — match the energy and structure, not the words):
+- Bold opener that takes a stance or names what they're missing. Slightly cheeky, no warm-up.
+- Reference at least one specific client win or content stat ("a Reel that hit 500 saves and 87 DMs," "150 opt-ins overnight from one carousel," "signed 3 clients in 48 hours from one post").
+- Name the offer + what makes it different (the actual skills or room or energy — pull from "what's included").
+- One time-bound urgency or bonus (price increase, PIF bonus, deadline) — pull from her offer's promo field.
+- Single, direct CTA — the EXACT keyword from her offer ("Comment X to join" / "DM me KEYWORD"). Make it the last line.
+- Use emojis ONLY if her caption examples use them. Mirror her exact emoji vocabulary.
+- 100–200 words. Run-on sentences are fine. Line breaks where she breaks.
+
+Example structural reference (DO NOT copy the words — only feel the rhythm: bold stance → specific results → name the offer + what makes it different → urgency → exact CTA):
+"While everyone else is posting daily and wondering why their content isn't converting, we're inside [offer name] building brands that actually sign clients. Skills like [X, Y, Z] — so specific your audience screenshots your captions and sends them to their group chat. [Offer name] is for the woman who's done sounding like every other coach on her feed. The room where you don't just learn tactics, you learn to [outcome]. Last month clients [win 1] [win 2] [win 3]. [urgency]. Comment [KEYWORD] to grab a spot."`
+    : `STYLE B — EMPATHY OPEN / CONNECTION + SAVE OR SOFT CTA (use this for TOFU + MOFU)
+Pattern (study this — match the rhythm and warmth):
+- Empathy opener that names a specific avatar moment: "because if you've ever..." or "this is for you if..." or "if you've been the person who..."
+- Make them feel deeply seen with one specific behavior detail (sitting in their car, opening their notes app, deleting drafts).
+- Then ONE clear shift, reframe, or insight — not a list of five, just the one thing that lands.
+- Personality through line breaks, run-on sentences, and emojis IF her voice uses them. The vibe is "older sister who loves you and won't lie to you," not "expert teaching."
+- Soft CTA only: save it, share it, send to a friend, comment one word. NO pitch. NO "work with me."
+- 80–160 words. Whitespace. Line breaks where she breathes.
+
+Example structural reference (DO NOT copy the words, just feel the rhythm):
+"because if you've ever opened your notes app, typed three words, deleted them, and closed your phone — this is for you. [hook concept] is often just the difference between [X] and [Y], and the ones that work right now are the ones that feel like a real person wrote them. not a formula. not a template. the kind that makes someone go oh wait and stay. these work for [purpose 1], [purpose 2], [purpose 3] — because your content is good, it just needs an opener that invites someone in. save this for the next time [specific avatar moment]."`;
+
+  const prompt = `Write a full Instagram caption — in this coach's EXACT voice — that follows the idea structure beat by beat AND matches the right caption style for this funnel stage. This caption is part of an ongoing brand build, so it should reinforce her core message and ladder toward her offer.
+
+=== THE COACH ===
+${profile}
+
+=== HER VOICE (the gold standard — match sentence rhythm, paragraph length, line breaks, emoji usage) ===
+${voice || "(no voice profile yet — match the hook's tone)"}
+
+${offer ? "=== HER CORE OFFER (use this for any BOFU pitch — name it, reference wins, use the exact CTA) ===\n" + offer + "\n" : ""}
+=== POST ===
+Funnel stage: ${slot.funnel}
+Hook: "${slot.hook}"
+${slot.idea ? "Idea / angle (FOLLOW THIS BEAT BY BEAT):\n" + slot.idea : "(no idea yet — infer the structure from the hook + funnel stage)"}
+
+=== CAPTION STYLE PATTERN ===
+${stylePattern}
+
+=== INSTRUCTIONS ===
+1. STRUCTURE: ${slot.idea ? "Expand the idea bullets in order. One bullet = one short paragraph (1–3 sentences). Do not skip a bullet. Do not add a bullet that isn't there." : "Build a structure that matches the style pattern above."}
+2. OPEN with the hook (or a tight, natural version of it) as the first line. No warm-up. No introduction.
+3. STYLE: Follow the style pattern above (${useStyleA ? "Style A — hard CTA, sales energy, specific wins, urgency, exact CTA keyword" : "Style B — empathy opener, one shift, soft CTA"}).
+4. VOICE: Mirror her caption examples — sentence rhythm, word choice, line breaks, signature openers, energy. If she avoids a word, you don't use it. Match her emoji vocabulary exactly.
+5. AVATAR: Reference her actual avatar's specific frustration, coping behavior, or current life. Concrete details over generic coaching language.
+6. ${useStyleA ? "BOFU: Name the offer. Reference at least one specific client win or urgency element. End with the EXACT CTA keyword from her offer profile." : slot.funnel === "MOFU" ? "MOFU: end with a reframe + soft CTA (save, share, comment, DM keyword for a resource)." : "TOFU: end with recognition or a save/share/comment CTA. No pitch."}
+7. NO hashtags. NO em-dashes unless she uses them. NO emojis unless her voice samples use them.
+8. Output ONLY the caption text. No label, no intro, no "here's your caption:".`;
+  toast("Generating caption...");
+  try {
+    const result = await callClaude(prompt);
+    if (result) {
+      slot.caption = result.trim();
+      saveState();
+      renderWeek();
+      toast("Caption generated");
+    }
+  } catch(e) {
+    handleAIError(e);
+  }
+}
+
+async function generateWeek() {
+  const profile = profileSummary();
+  if (!profile.trim()) {
+    if (!confirm("Your Coach Profile is empty — generated hooks will be generic. Fill in profile first?\n\nClick Cancel to generate generic placeholder hooks anyway.")) {
+      // jump to profile
+      document.querySelector('a.tab[data-target="page-profile"]').click();
+      return;
+    }
+  }
+  const wk = ensureWeek();
+  toast("Generating full week — this takes ~30s");
+  for (let i = 0; i < wk.slots.length; i++) {
+    if (!wk.slots[i].hook) {
+      try { await generateHook(i); } catch(e) {}
+    }
+  }
+  toast("Week generated");
+}
+
+// === AI ROUTER ===
+// 1. Cowork mode (when running inside Cowork sidebar)
+// 2. User's own API key (Anthropic or OpenAI), saved to localStorage on their device only
+// 3. No AI configured → throw NO_AI so the caller can show the setup modal
+async function callClaude(prompt) {
+  if (window.cowork && typeof window.cowork.askClaude === "function") {
+    try { return await window.cowork.askClaude(prompt); } catch(e) { console.warn("cowork.askClaude failed, trying BYOK", e); }
+  }
+  const ai = STATE.ai || {};
+  if (ai.provider === "anthropic" && ai.key) {
+    return await callAnthropic(prompt, ai.key, ai.model);
+  }
+  if (ai.provider === "openai" && ai.key) {
+    return await callOpenAI(prompt, ai.key, ai.model);
+  }
+  const err = new Error("NO_AI");
+  err.code = "NO_AI";
+  throw err;
+}
+
+async function callAnthropic(prompt, key, model) {
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": key,
+      "anthropic-version": "2023-06-01",
+      "anthropic-dangerous-direct-browser-access": "true"
+    },
+    body: JSON.stringify({
+      model: model || "claude-sonnet-4-5-20250929",
+      max_tokens: 1024,
+      messages: [{ role: "user", content: prompt }]
+    })
+  });
+  if (!r.ok) {
+    const text = await r.text();
+    throw new Error("Anthropic " + r.status + ": " + text.slice(0, 240));
+  }
+  const data = await r.json();
+  return (data.content && data.content[0] && data.content[0].text) || "";
+}
+
+async function callOpenAI(prompt, key, model) {
+  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + key
+    },
+    body: JSON.stringify({
+      model: model || "gpt-4o-mini",
+      messages: [{ role: "user", content: prompt }]
+    })
+  });
+  if (!r.ok) {
+    const text = await r.text();
+    throw new Error("OpenAI " + r.status + ": " + text.slice(0, 240));
+  }
+  const data = await r.json();
+  return (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
+}
+
+function showAISetupModal() {
+  openModal(`
+    <h3>Set up AI generation</h3>
+    <p style="font-size: 13px; line-height: 1.6; color: var(--ink-soft);">The Generate buttons need an AI provider. Add your own API key in Settings — it's saved on this device only and never sent anywhere except the provider you choose.</p>
+    <p style="font-size: 13px; line-height: 1.6; color: var(--ink-soft);">Most users spend less than $5/month on AI generation through this dashboard.</p>
+    <div style="margin-top: 16px; display:flex; gap:8px; justify-content: flex-end;">
+      <button class="ghost" onclick="closeModal()">Use the hook bank instead</button>
+      <button class="primary" id="modal-go-settings">Go to AI Settings</button>
+    </div>
+  `);
+  document.getElementById("modal-go-settings").addEventListener("click", () => {
+    closeModal();
+    document.querySelector('a.tab[data-target="page-settings"]').click();
+    setTimeout(() => {
+      const el = document.getElementById("ai-settings-card");
+      if (el) el.scrollIntoView({behavior: "smooth", block: "start"});
+    }, 100);
+  });
+}
+
+function handleAIError(e) {
+  console.error(e);
+  if (e && e.code === "NO_AI") {
+    showAISetupModal();
+  } else {
+    toast("Generation failed: " + (e.message || "unknown"));
+  }
+}
+
+/* =========================================================================
+   MONTH VIEW
+   ========================================================================= */
+function postsByDate() {
+  // Returns { "2026-05-04": [{funnel, hook, status}, ...], ... }
+  const map = {};
+  Object.keys(STATE.weeks || {}).forEach(monIso => {
+    const wk = STATE.weeks[monIso];
+    if (!wk || !wk.slots) return;
+    wk.slots.forEach((slot, i) => {
+      const d = dateForSlot(monIso, i);
+      const key = isoDate(d);
+      if (!map[key]) map[key] = [];
+      map[key].push({funnel: slot.funnel, hook: slot.hook, status: slot.status});
+    });
+  });
+  return map;
+}
+function eventsByDate() {
+  // Returns { "2026-05-04": [event, ...], ... } — events span their startDate..endDate inclusive
+  const map = {};
+  (STATE.events || []).forEach(ev => {
+    const start = new Date(ev.startDate + "T00:00:00");
+    const end = ev.endDate ? new Date(ev.endDate + "T00:00:00") : start;
+    let cur = new Date(start);
+    while (cur <= end) {
+      const key = isoDate(cur);
+      if (!map[key]) map[key] = [];
+      map[key].push(ev);
+      cur.setDate(cur.getDate() + 1);
+    }
+  });
+  return map;
+}
+function renderMonth() {
+  const mkey = STATE.currentMonthKey;
+  const [y, m] = mkey.split("-").map(Number);
+  document.getElementById("month-title").textContent = monthTitle(mkey);
+
+  // Build the grid: start from Monday of the week containing day 1
+  const first = new Date(y, m-1, 1);
+  // weekday Mon=0..Sun=6
+  const dow = (first.getDay() + 6) % 7;
+  const gridStart = new Date(first);
+  gridStart.setDate(first.getDate() - dow);
+
+  const dim = daysInMonth(y, m);
+  const totalCells = Math.ceil((dow + dim) / 7) * 7;
+
+  const posts = postsByDate();
+  const events = eventsByDate();
+  const todayIso = isoDate(new Date());
+
+  let html = '<div class="month-grid">';
+  ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d => html += `<div class="dow">${d}</div>`);
+  for (let i = 0; i < totalCells; i++) {
+    const cur = new Date(gridStart);
+    cur.setDate(gridStart.getDate() + i);
+    const inMonth = cur.getMonth() === (m-1);
+    const k = isoDate(cur);
+    const ps = posts[k] || [];
+    const evs = events[k] || [];
+    const cls = ["month-cell"];
+    if (!inMonth) cls.push("other");
+    if (k === todayIso) cls.push("today");
+    html += `<div class="${cls.join(" ")}">`;
+    html += `<div class="day-num">${cur.getDate()}</div>`;
+    if (ps.length) {
+      html += '<div class="dots">';
+      ps.forEach(p => {
+        if (p.hook) html += `<span class="dot ${p.funnel.toLowerCase()}" title="${escapeAttr(p.funnel + ' — ' + p.hook.slice(0,60))}"></span>`;
+        else html += `<span class="dot ${p.funnel.toLowerCase()}" style="opacity:.3" title="${escapeAttr(p.funnel + ' — empty')}"></span>`;
+      });
+      html += '</div>';
+    }
+    evs.slice(0, 2).forEach(ev => {
+      html += `<div class="ev ${ev.color || 'pink'}" title="${escapeAttr(ev.title)}">${escapeHtml(ev.title)}</div>`;
+    });
+    if (evs.length > 2) html += `<div class="small-text" style="font-size:10px;">+${evs.length-2} more</div>`;
+    html += '</div>';
+  }
+  html += '</div>';
+  document.getElementById("month-grid").innerHTML = html;
+
+  renderEventList();
+}
+function renderEventList() {
+  const root = document.getElementById("event-list");
+  if (!root) return;
+  const list = (STATE.events || []).slice().sort((a,b) => a.startDate.localeCompare(b.startDate));
+  if (list.length === 0) {
+    root.innerHTML = '<div class="empty-state" style="padding: 20px;"><div>No launches or events yet — add one with the button above.</div></div>';
+    return;
+  }
+  root.innerHTML = list.map(ev => {
+    const range = ev.endDate && ev.endDate !== ev.startDate ? `${ev.startDate} → ${ev.endDate}` : ev.startDate;
+    const swatch = ev.color === "blue" ? "var(--blue)" : ev.color === "amber" ? "var(--amber)" : ev.color === "green" ? "var(--green)" : "var(--pink-deep)";
+    return `
+      <div class="event-row">
+        <div style="display:flex; align-items:center; flex: 1; min-width: 0;">
+          <div class="ev-swatch" style="background: ${swatch};"></div>
+          <div style="min-width: 0;">
+            <div class="ev-title">${escapeHtml(ev.title)}</div>
+            <div class="ev-meta">${range}${ev.notes ? " · " + escapeHtml(ev.notes) : ""}</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 6px; flex-shrink: 0;">
+          <button class="tiny" data-edit-ev="${ev.id}">Edit</button>
+          <button class="tiny ghost" data-del-ev="${ev.id}" style="color:#dc2626;">Delete</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+  root.querySelectorAll("[data-edit-ev]").forEach(el => el.addEventListener("click", () => openEventModal(el.dataset.editEv)));
+  root.querySelectorAll("[data-del-ev]").forEach(el => el.addEventListener("click", () => {
+    const id = el.dataset.delEv;
+    const ev = (STATE.events || []).find(e => e.id === id);
+    if (!ev) return;
+    if (!confirm(`Delete "${ev.title}"?`)) return;
+    STATE.events = STATE.events.filter(e => e.id !== id);
+    saveState();
+    renderMonth();
+  }));
+}
+function openEventModal(editId) {
+  const editing = editId ? (STATE.events || []).find(e => e.id === editId) : null;
+  const today = isoDate(new Date());
+  const ev = editing || {id: uid(), startDate: today, endDate: "", title: "", color: "pink", notes: ""};
+  openModal(`
+    <h3>${editing ? "Edit" : "Add"} launch / event</h3>
+    <div class="field">
+      <label>Title</label>
+      <input id="ev-title" placeholder="e.g. Mastermind launch, Podcast drop, Cabo retreat" value="${escapeAttr(ev.title)}" />
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Start date</label>
+        <input id="ev-start" type="date" value="${ev.startDate}" />
+      </div>
+      <div class="field">
+        <label>End date <span class="hint">leave blank for single day</span></label>
+        <input id="ev-end" type="date" value="${ev.endDate || ''}" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Color</label>
+      <select id="ev-color">
+        <option value="pink" ${ev.color==="pink"?"selected":""}>Pink (launch)</option>
+        <option value="blue" ${ev.color==="blue"?"selected":""}>Blue (announcement)</option>
+        <option value="amber" ${ev.color==="amber"?"selected":""}>Amber (deadline)</option>
+        <option value="green" ${ev.color==="green"?"selected":""}>Green (milestone)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Notes <span class="hint">optional — what content this should anchor</span></label>
+      <textarea id="ev-notes" rows="3" placeholder="e.g. 5 BOFU posts week before. Cart open Thursday.">${escapeHtml(ev.notes || "")}</textarea>
+    </div>
+    <div style="margin-top: 14px; display:flex; gap:8px; justify-content: flex-end;">
+      <button class="ghost" onclick="closeModal()">Cancel</button>
+      <button class="primary" id="ev-save">${editing ? "Save changes" : "Add event"}</button>
+    </div>
+  `);
+  document.getElementById("ev-save").addEventListener("click", () => {
+    ev.title = document.getElementById("ev-title").value.trim();
+    ev.startDate = document.getElementById("ev-start").value;
+    ev.endDate = document.getElementById("ev-end").value;
+    ev.color = document.getElementById("ev-color").value;
+    ev.notes = document.getElementById("ev-notes").value;
+    if (!ev.title || !ev.startDate) { toast("Title and start date required"); return; }
+    if (!Array.isArray(STATE.events)) STATE.events = [];
+    if (editing) {
+      STATE.events = STATE.events.map(e => e.id === ev.id ? ev : e);
+    } else {
+      STATE.events.push(ev);
+    }
+    saveState();
+    closeModal();
+    renderMonth();
+    toast(editing ? "Event saved" : "Event added");
+  });
+}
+document.getElementById("btn-month-prev").addEventListener("click", () => {
+  const [y, m] = STATE.currentMonthKey.split("-").map(Number);
+  const d = new Date(y, m-2, 1);
+  STATE.currentMonthKey = monthKey(d);
+  saveState();
+  renderMonth();
+});
+document.getElementById("btn-month-next").addEventListener("click", () => {
+  const [y, m] = STATE.currentMonthKey.split("-").map(Number);
+  const d = new Date(y, m, 1);
+  STATE.currentMonthKey = monthKey(d);
+  saveState();
+  renderMonth();
+});
+document.getElementById("btn-month-this").addEventListener("click", () => {
+  STATE.currentMonthKey = monthKey(new Date());
+  saveState();
+  renderMonth();
+});
+document.getElementById("btn-add-event").addEventListener("click", () => openEventModal(null));
+
+/* =========================================================================
+   SETTINGS PAGE
+   ========================================================================= */
+const AI_MODELS = {
+  anthropic: [
+    { value: "claude-sonnet-4-5-20250929", label: "Claude Sonnet 4.5 (recommended — fast, smart, ~$3 / 1M tokens in)" },
+    { value: "claude-opus-4-5-20250929", label: "Claude Opus 4.5 (highest quality, ~$15 / 1M)" },
+    { value: "claude-haiku-4-5-20251001", label: "Claude Haiku 4.5 (cheapest & fastest)" }
+  ],
+  openai: [
+    { value: "gpt-4o-mini", label: "GPT-4o mini (recommended — cheap & fast)" },
+    { value: "gpt-4o", label: "GPT-4o (higher quality)" },
+    { value: "gpt-4-turbo", label: "GPT-4 Turbo" }
+  ],
+  none: []
+};
+function renderAISettings() {
+  const ai = STATE.ai || (STATE.ai = { provider: "none", key: "", model: "" });
+  const provSel = document.getElementById("ai-provider");
+  const modelSel = document.getElementById("ai-model");
+  const keyInput = document.getElementById("ai-key");
+  const status = document.getElementById("ai-status");
+  if (!provSel) return;
+  provSel.value = ai.provider || "none";
+  // populate models for provider
+  const models = AI_MODELS[ai.provider] || [];
+  modelSel.innerHTML = models.length
+    ? models.map(m => `<option value="${escapeAttr(m.value)}">${escapeHtml(m.label)}</option>`).join("")
+    : '<option value="">— select a provider first —</option>';
+  if (ai.model && models.find(m => m.value === ai.model)) modelSel.value = ai.model;
+  else if (models.length) { modelSel.value = models[0].value; ai.model = models[0].value; saveState(); }
+  keyInput.value = ai.key || "";
+  // status
+  if (window.cowork && typeof window.cowork.askClaude === "function") {
+    status.textContent = "✓ Cowork mode detected — AI is connected via Cowork.";
+    status.style.color = "var(--green)";
+  } else if (ai.provider !== "none" && ai.key) {
+    status.textContent = "Key saved. Hit Test to confirm it works.";
+    status.style.color = "var(--ink-mute)";
+  } else {
+    status.textContent = "Not configured — Generate buttons will prompt for setup.";
+    status.style.color = "var(--ink-mute)";
+  }
+}
+function bindAISettings() {
+  const provSel = document.getElementById("ai-provider");
+  const modelSel = document.getElementById("ai-model");
+  const keyInput = document.getElementById("ai-key");
+  if (!provSel || provSel.dataset.bound) return;
+  provSel.dataset.bound = "1";
+  provSel.addEventListener("change", () => {
+    STATE.ai.provider = provSel.value;
+    STATE.ai.model = "";
+    saveState();
+    renderAISettings();
+  });
+  modelSel.addEventListener("change", () => {
+    STATE.ai.model = modelSel.value;
+    saveState();
+  });
+  keyInput.addEventListener("input", () => {
+    STATE.ai.key = keyInput.value.trim();
+    saveState();
+    renderAISettings();
+  });
+  document.getElementById("btn-ai-test").addEventListener("click", async () => {
+    const status = document.getElementById("ai-status");
+    if (STATE.ai.provider === "none" || !STATE.ai.key) {
+      status.textContent = "Add a provider and key first.";
+      status.style.color = "var(--amber)";
+      return;
+    }
+    status.textContent = "Testing...";
+    status.style.color = "var(--ink-mute)";
+    try {
+      const r = await callClaude("Reply with only the word: connected.");
+      if (r && r.toLowerCase().includes("connect")) {
+        status.textContent = "✓ Connected. AI generation is ready.";
+        status.style.color = "var(--green)";
+      } else {
+        status.textContent = "✓ Got a response: \"" + (r || "").slice(0,80) + "\"";
+        status.style.color = "var(--green)";
+      }
+    } catch(e) {
+      status.textContent = "✗ " + (e.message || "Test failed");
+      status.style.color = "#dc2626";
+    }
+  });
+  document.getElementById("btn-ai-clear").addEventListener("click", () => {
+    if (!confirm("Clear your saved API key from this device?")) return;
+    STATE.ai.key = "";
+    saveState();
+    renderAISettings();
+    toast("Key cleared");
+  });
+}
+
+function renderSettings() {
+  bindAISettings();
+  renderAISettings();
+  const root = document.getElementById("profile-list");
+  const names = Object.keys(STATE.profiles);
+  if (names.length === 0) {
+    root.innerHTML = '<div class="small-text">No saved profiles yet. Save one from the Coach Profile page.</div>';
+    return;
+  }
+  root.innerHTML = names.map(n => `
+    <div style="display:flex; justify-content:space-between; align-items:center; padding: 8px 0; border-bottom: 1px solid var(--line);">
+      <div><strong>${escapeHtml(n)}</strong></div>
+      <div style="display:flex; gap:6px;">
+        <button class="tiny" data-load="${escapeAttr(n)}">Load</button>
+        <button class="tiny ghost" data-del="${escapeAttr(n)}" style="color:#dc2626;">Delete</button>
+      </div>
+    </div>
+  `).join("");
+  root.querySelectorAll("[data-load]").forEach(el => el.addEventListener("click", () => {
+    STATE.profile = JSON.parse(JSON.stringify(STATE.profiles[el.dataset.load]));
+    saveState();
+    toast("Loaded: " + el.dataset.load);
+  }));
+  root.querySelectorAll("[data-del]").forEach(el => el.addEventListener("click", () => {
+    if (!confirm(`Delete saved profile "${el.dataset.del}"?`)) return;
+    delete STATE.profiles[el.dataset.del];
+    saveState();
+    renderSettings();
+  }));
+}
+document.getElementById("btn-settings-save-as").addEventListener("click", () => {
+  document.getElementById("btn-save-profile-as").click();
+  renderSettings();
+});
+document.getElementById("btn-settings-export-all").addEventListener("click", () => {
+  downloadJson(STATE, "daily-demand-backup.json");
+});
+document.getElementById("btn-settings-import-all").addEventListener("click", () => {
+  uploadJson(data => {
+    if (!confirm("Import will overwrite all current state (profile, weeks, pillars, saved profiles). Continue?")) return;
+    STATE = data;
+    saveState();
+    renderProfile();
+    renderPillars();
+    renderWeek();
+    renderSettings();
+    toast("Imported");
+  });
+});
+document.getElementById("btn-settings-clear-week").addEventListener("click", () => {
+  if (!confirm("Clear this week's calendar?")) return;
+  delete STATE.weeks[STATE.currentWeekKey];
+  saveState();
+  renderWeek();
+  toast("Cleared");
+});
+document.getElementById("btn-settings-clear-all-weeks").addEventListener("click", () => {
+  if (!confirm("Clear ALL weeks (every week's calendar)?")) return;
+  STATE.weeks = {};
+  saveState();
+  renderWeek();
+  toast("All weeks cleared");
+});
+document.getElementById("btn-settings-clear-everything").addEventListener("click", () => {
+  if (!confirm("Wipe EVERYTHING — profile, weeks, pillars, saved profiles? This cannot be undone.")) return;
+  localStorage.removeItem(LS_KEY);
+  location.reload();
+});
+
+/* =========================================================================
+   MODAL + TOAST + UTILS
+   ========================================================================= */
+function openModal(html) {
+  document.getElementById("modal-content").innerHTML = html;
+  document.getElementById("modal-bg").classList.add("open");
+}
+function closeModal() {
+  document.getElementById("modal-bg").classList.remove("open");
+}
+document.getElementById("modal-bg").addEventListener("click", e => {
+  if (e.target.id === "modal-bg") closeModal();
+});
+window.closeModal = closeModal;
+
+function toast(msg) {
+  document.querySelectorAll(".toast").forEach(t => t.remove());
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2400);
+}
+function escapeHtml(s) {
+  return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+function escapeAttr(s) { return escapeHtml(s); }
+function downloadJson(obj, name) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("Downloaded " + name);
+}
+function uploadJson(cb) {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = "application/json";
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try { cb(JSON.parse(r.result)); }
+      catch(e) { toast("Invalid JSON"); }
+    };
+    r.readAsText(file);
+  });
+  input.click();
+}
+
+/* =========================================================================
+   INIT
+   ========================================================================= */
+loadState();
+populatePurposeFilter();
+renderWeek();
+// set mode toggle from state
+document.querySelectorAll("#mode-toggle button").forEach(b => {
+  b.classList.toggle("active", b.dataset.mode === STATE.mode);
+});
+</script>
+</body>
+</html>
